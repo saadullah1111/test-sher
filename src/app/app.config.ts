@@ -6,9 +6,9 @@ import {
 } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
-import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 
+import { AppTheme } from './core/config/app-theme';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -20,8 +20,9 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: AppTheme,
         options: {
+          darkModeSelector: false,
           cssLayer: {
             name: 'primeng',
             order: 'theme, base, primeng',
