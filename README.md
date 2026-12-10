@@ -1,0 +1,38 @@
+# Employee Performance Management
+
+## Requirements
+
+- Node.js `22.18.0` is the tested version and is recorded in `.nvmrc`.
+- Angular 20 supports Node.js `^20.19.0 || ^22.12.0 || >=24.0.0`; other Node versions may not work.
+- npm 10 or later is recommended. `package-lock.json` records the dependency versions.
+
+## Install
+
+Use Node.js 22.18.0, then install the locked dependencies:
+
+```bash
+npm ci
+```
+
+If you use nvm, run `nvm use 22.18.0` first.
+
+## Run locally
+
+Start the mock API and Angular app in separate terminals:
+
+```bash
+npm run start:api
+```
+
+```bash
+npm start
+```
+
+The app runs at `http://localhost:4200/`; JSON Server runs at `http://localhost:3000/`.
+
+## Build and tests
+
+```bash
+npm run build
+npm test
+```
