@@ -10,6 +10,10 @@ export class PerformanceApiService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = inject(API_BASE_URL);
 
+  getAllPerformance(): Observable<Performance[]> {
+    return this.http.get<Performance[]>(`${this.baseUrl}/performance`);
+  }
+
   getForEmployee(employeeId: number): Observable<Performance[]> {
     return this.http.get<Performance[]>(`${this.baseUrl}/performance`, {
       params: { employeeId },

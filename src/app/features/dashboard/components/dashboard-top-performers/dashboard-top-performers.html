@@ -1,0 +1,21 @@
+<p-card header="Top performer(s)">
+  @if (performers.length) {
+    <ul class="divide-y divide-app-border">
+      @for (performer of performers; track performer.employeeId) {
+        <li class="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+          <div>
+            <p class="font-semibold text-slate-900">{{ performer.name }}</p>
+            <p class="text-sm text-slate-500">{{ performer.designation }}</p>
+          </div>
+          <span
+            class="shrink-0 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand"
+          >
+            {{ performer.score }} / 100
+          </span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="text-sm text-slate-500">No active employees have a valid performance score.</p>
+  }
+</p-card>

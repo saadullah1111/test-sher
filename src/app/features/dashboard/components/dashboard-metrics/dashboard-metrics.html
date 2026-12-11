@@ -1,0 +1,23 @@
+<section aria-label="Employee overview" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  <p-card header="Total employees" class="h-full">
+    <p class="text-3xl font-semibold text-slate-900">{{ totalEmployees }}</p>
+    <p class="mt-1 text-sm text-slate-500">Across all employment statuses</p>
+  </p-card>
+
+  <p-card header="Active employees" class="h-full">
+    <p class="text-3xl font-semibold text-brand">{{ activeEmployees }}</p>
+    <p class="mt-1 text-sm text-slate-500">Currently active team members</p>
+  </p-card>
+
+  <p-card header="Average latest score" class="h-full">
+    @if (averageScore !== undefined) {
+      <p class="text-3xl font-semibold text-slate-900">
+        {{ averageScore | number: '1.1-1' }}<span class="ml-1 text-base font-normal">/ 100</span>
+      </p>
+      <p class="mt-1 text-sm text-slate-500">Active employees with a valid score</p>
+    } @else {
+      <p class="text-3xl font-semibold text-slate-400">N/A</p>
+      <p class="mt-1 text-sm text-slate-500">No valid active employee scores yet</p>
+    }
+  </p-card>
+</section>

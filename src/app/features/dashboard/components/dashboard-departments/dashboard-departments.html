@@ -1,0 +1,22 @@
+<p-card header="Employees by department">
+  @if (departments.length) {
+    <ul class="space-y-4">
+      @for (department of departments; track department.id) {
+        <li>
+          <div class="mb-1.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-slate-800">{{ department.name }}</span>
+            <span class="text-sm text-slate-600">{{ department.employeeCount }}</span>
+          </div>
+          <p-progressbar
+            [value]="department.percentage"
+            [showValue]="false"
+            [style]="{ height: '0.5rem' }"
+            [attr.aria-label]="department.name + ' employee share'"
+          />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="text-sm text-slate-500">No departments are available.</p>
+  }
+</p-card>
