@@ -1,0 +1,20 @@
+<section class="rounded-app border border-app-border bg-white p-5 sm:p-6">
+  <header class="mb-5">
+    <h2 class="text-lg font-semibold text-slate-900">Monthly performance</h2>
+    <p class="mt-1 text-sm text-slate-600">Scores are shown on a scale from 0 to 100.</p>
+  </header>
+
+  <div class="relative h-72">
+    <canvas
+      #chartCanvas
+      role="img"
+      aria-label="Monthly employee performance scores"
+      [attr.aria-hidden]="chartData.months.length ? null : 'true'"
+    ></canvas>
+    @if (!chartData.months.length) {
+      <p class="absolute inset-0 grid place-items-center rounded-app bg-slate-50 p-5 text-sm text-slate-600" role="status">
+      No valid monthly performance scores are available for this employee.
+      </p>
+    }
+  </div>
+</section>

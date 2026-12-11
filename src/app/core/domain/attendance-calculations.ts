@@ -3,6 +3,24 @@ import { Employee } from '../models/employee.model';
 
 import { isValidMonth } from './date-utils';
 
+export function getLatestAttendance(
+  records: readonly Attendance[] | null | undefined,
+): Attendance | undefined {
+  let latest: Attendance | undefined;
+
+  for (const record of records ?? []) {
+    if (!record || !isValidMonth(record.month)) {
+      continue;
+    }
+
+    if (!latest || record.month > latest.month) {
+      latest = record;
+    }
+  }
+
+  return latest;
+}
+
 export function getEmployeesBelowAttendance(
   employees: readonly Employee[] | null | undefined,
   records: readonly Attendance[] | null | undefined,
@@ -15,17 +33,7 @@ export function getEmployeesBelowAttendance(
     }
 
     const employeeRecords = records?.filter((record) => record?.employeeId === employee.id);
-    let latest: Attendance | undefined;
-
-    for (const record of employeeRecords ?? []) {
-      if (!record || !isValidMonth(record.month)) {
-        continue;
-      }
-
-      if (!latest || record.month > latest.month) {
-        latest = record;
-      }
-    }
+    const latest = getLatestAttendance(employeeRecords);
 
     if (
       !latest ||

@@ -1,0 +1,55 @@
+<div class="flex flex-col gap-6">
+  <a
+    routerLink="/employees"
+    class="inline-flex w-fit items-center gap-2 text-sm font-medium text-brand hover:underline"
+  >
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    Back to employees
+  </a>
+
+  @if (loading) {
+    <app-loading-state message="Loading employee report..." />
+  } @else if (errorMessage) {
+    <app-error-state [message]="errorMessage" (retry)="retryReport()" />
+  } @else if (employee; as employee) {
+    <app-employee-report-overview
+      [employee]="employee"
+      [latestPerformance]="latestPerformance"
+      [latestAttendance]="latestAttendance"
+      [scoreChange]="scoreChange"
+    />
+
+    <app-employee-performance-chart [performances]="performances" />
+
+    <section class="rounded-app border border-app-border bg-white">
+      <header class="border-b border-app-border px-5 py-4">
+        <h2 class="text-lg font-semibold text-slate-900">Tasks</h2>
+        <p class="mt-1 text-sm text-slate-600">Recent tasks assigned to this employee.</p>
+      </header>
+
+      <div class="p-5">
+        @if (tasksLoading) {
+          <app-loading-state message="Loading tasks..." />
+        } @else if (tasksErrorMessage) {
+          <app-error-state [message]="tasksErrorMessage" (retry)="retryTasks()" />
+        } @else if (!tasks.length) {
+          <p class="text-sm text-slate-600">No task records are available for this employee.</p>
+        } @else {
+          <ul class="divide-y divide-app-border">
+            @for (task of tasks; track task.id) {
+              <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="font-medium text-slate-900">{{ task.title }}</p>
+                  <p class="mt-1 text-sm text-slate-500">
+                    Due {{ task.dueDate }} · {{ task.priority }} priority
+                  </p>
+                </div>
+                <span class="text-sm font-medium text-slate-700">{{ task.status }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+  }
+</div>

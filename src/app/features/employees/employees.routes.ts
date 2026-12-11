@@ -9,12 +9,8 @@ export const employeesRoutes: Routes = [
   {
     path: ':id',
     loadComponent: () =>
-      import('../../shared/components/page-placeholder/page-placeholder').then(
-        (module) => module.PagePlaceholderComponent,
+      import('./pages/employee-report.page').then(
+        (module) => module.EmployeeReportPageComponent,
       ),
-    data: {
-      title: 'Employee report',
-      description: 'The detailed employee report will be implemented in the next feature step.',
-    },
   },
 ];

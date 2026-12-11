@@ -1,0 +1,105 @@
+<section class="rounded-app border border-app-border bg-white p-5 sm:p-6">
+  <header class="flex flex-col gap-4 border-b border-app-border pb-5 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <p class="text-sm font-medium text-brand">{{ employee.employeeCode }}</p>
+      <h1 class="mt-1 text-2xl font-semibold text-slate-900">{{ employee.name }}</h1>
+      <p class="mt-1 text-slate-600">{{ employee.designation }}</p>
+    </div>
+    <span class="w-fit rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
+      {{ employee.status }}
+    </span>
+  </header>
+
+  <dl class="grid gap-4 py-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <dt class="text-slate-500">Email</dt>
+      <dd class="mt-1 break-all font-medium text-slate-800">{{ employee.email }}</dd>
+    </div>
+    <div>
+      <dt class="text-slate-500">Manager</dt>
+      <dd class="mt-1 font-medium text-slate-800">{{ employee.manager }}</dd>
+    </div>
+    <div>
+      <dt class="text-slate-500">Joined</dt>
+      <dd class="mt-1 font-medium text-slate-800">{{ employee.joiningDate }}</dd>
+    </div>
+    <div>
+      <dt class="text-slate-500">Department ID</dt>
+      <dd class="mt-1 font-medium text-slate-800">{{ employee.departmentId }}</dd>
+    </div>
+  </dl>
+
+  <div class="grid gap-3 border-t border-app-border pt-5 sm:grid-cols-2 xl:grid-cols-5">
+    <article class="rounded-app bg-slate-50 p-4">
+      <p class="text-sm text-slate-500">Latest score</p>
+      @if (latestPerformance; as performance) {
+        <p class="mt-2 text-2xl font-semibold text-slate-900">{{ performance.score }}<span class="text-base font-normal text-slate-500"> / 100</span></p>
+        <p class="mt-1 text-xs text-slate-500">{{ performance.month }}</p>
+      } @else {
+        <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+      }
+    </article>
+
+    <article class="rounded-app bg-slate-50 p-4">
+      <p class="text-sm text-slate-500">Score change</p>
+      @if (scoreChange; as change) {
+        <p class="mt-2 text-2xl font-semibold text-slate-900">
+          {{ change.scoreDifference > 0 ? '+' : '' }}{{ change.scoreDifference }}
+          <span class="text-base font-normal text-slate-500"> pts</span>
+        </p>
+        @if (change.percentageChange !== undefined) {
+          <p class="mt-1 text-xs text-slate-500">{{ change.percentageChange | number: '1.0-1' }}% from previous month</p>
+        } @else {
+          <p class="mt-1 text-xs text-slate-500">Percentage change unavailable</p>
+        }
+      } @else {
+        <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+        <p class="mt-1 text-xs text-slate-500">Not enough monthly data</p>
+      }
+    </article>
+
+    <article class="rounded-app bg-slate-50 p-4">
+      <p class="text-sm text-slate-500">Attendance</p>
+      @if (latestAttendance; as attendance) {
+        @if (attendance.attendancePercentage >= 0 && attendance.attendancePercentage <= 100) {
+          <p class="mt-2 text-2xl font-semibold text-slate-900">{{ attendance.attendancePercentage }}<span class="text-base font-normal text-slate-500">%</span></p>
+        } @else {
+          <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+        }
+        <p class="mt-1 text-xs text-slate-500">
+          {{ attendance.presentDays }} / {{ attendance.workingDays }} days · {{ attendance.month }}
+        </p>
+      } @else {
+        <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+        <p class="mt-1 text-xs text-slate-500">No attendance records</p>
+      }
+    </article>
+
+    <article class="rounded-app bg-slate-50 p-4">
+      <p class="text-sm text-slate-500">Tasks completed</p>
+      @if (latestPerformance; as performance) {
+        <p class="mt-2 text-2xl font-semibold text-slate-900">{{ performance.tasksCompleted }}</p>
+        <p class="mt-1 text-xs text-slate-500">In {{ performance.month }}</p>
+      } @else {
+        <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+      }
+    </article>
+
+    <article class="rounded-app bg-slate-50 p-4">
+      <p class="text-sm text-slate-500">Pending tasks</p>
+      @if (latestPerformance; as performance) {
+        <p class="mt-2 text-2xl font-semibold text-slate-900">{{ performance.tasksPending }}</p>
+        <p class="mt-1 text-xs text-slate-500">In {{ performance.month }}</p>
+      } @else {
+        <p class="mt-2 text-2xl font-semibold text-slate-500">N/A</p>
+      }
+    </article>
+  </div>
+
+  @if (latestPerformance) {
+    <p class="mt-4 text-sm text-slate-600">
+      Late submissions in {{ latestPerformance.month }}:
+      <span class="font-medium text-slate-900">{{ latestPerformance.lateSubmissions }}</span>
+    </p>
+  }
+</section>
