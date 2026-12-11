@@ -5,6 +5,7 @@
 - Node.js `22.18.0` is the tested version and is recorded in `.nvmrc`.
 - Angular 20 supports Node.js `^20.19.0 || ^22.12.0 || >=24.0.0`; other Node versions may not work.
 - npm 10 or later is recommended. `package-lock.json` records the dependency versions.
+- PrimeIcons provides the application icons and is imported globally from `src/styles.css`.
 
 ## Install
 

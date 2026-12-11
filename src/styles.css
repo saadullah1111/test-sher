@@ -1,6 +1,7 @@
-@import '@fontsource/poppins/400.css';
-@import '@fontsource/poppins/600.css';
-@import '@fontsource/poppins/700.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import 'primeicons/primeicons.css';
 @import 'tailwindcss';
 @import 'tailwindcss-primeui';
 
@@ -16,7 +17,7 @@
   --color-brand-soft: var(--app-secondary-color);
   --color-app-border: var(--border-color);
   --radius-app: var(--border-radius);
-  --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Outfit, ui-sans-serif, system-ui, sans-serif;
   --text-page-title: 1.625rem;
   --text-section-title: 1.3125rem;
   --text-card-title: 1rem;

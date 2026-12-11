@@ -1,23 +1,63 @@
 <section aria-label="Employee overview" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
   <p-card header="Total employees" class="h-full">
-    <p class="text-3xl font-semibold text-slate-900">{{ totalEmployees }}</p>
-    <p class="mt-1 text-sm text-slate-500">Across all employment statuses</p>
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-3xl font-semibold text-slate-900">{{ totalEmployees }}</p>
+        <p class="mt-1 text-sm text-slate-500">Across all employment statuses</p>
+      </div>
+      <span
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-users text-lg"></i>
+      </span>
+    </div>
   </p-card>
 
   <p-card header="Active employees" class="h-full">
-    <p class="text-3xl font-semibold text-brand">{{ activeEmployees }}</p>
-    <p class="mt-1 text-sm text-slate-500">Currently active team members</p>
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-3xl font-semibold text-brand">{{ activeEmployees }}</p>
+        <p class="mt-1 text-sm text-slate-500">Currently active team members</p>
+      </div>
+      <span
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-user-plus text-lg"></i>
+      </span>
+    </div>
   </p-card>
 
   <p-card header="Average latest score" class="h-full">
     @if (averageScore !== undefined) {
-      <p class="text-3xl font-semibold text-slate-900">
-        {{ averageScore | number: '1.1-1' }}<span class="ml-1 text-base font-normal">/ 100</span>
-      </p>
-      <p class="mt-1 text-sm text-slate-500">Active employees with a valid score</p>
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-3xl font-semibold text-slate-900">
+            {{ averageScore | number: '1.1-1' }}<span class="ml-1 text-base font-normal">/ 100</span>
+          </p>
+          <p class="mt-1 text-sm text-slate-500">Active employees with a valid score</p>
+        </div>
+        <span
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+          aria-hidden="true"
+        >
+          <i class="pi pi-chart-line text-lg"></i>
+        </span>
+      </div>
     } @else {
-      <p class="text-3xl font-semibold text-slate-400">N/A</p>
-      <p class="mt-1 text-sm text-slate-500">No valid active employee scores yet</p>
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-3xl font-semibold text-slate-400">N/A</p>
+          <p class="mt-1 text-sm text-slate-500">No valid active employee scores yet</p>
+        </div>
+        <span
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+          aria-hidden="true"
+        >
+          <i class="pi pi-chart-line text-lg"></i>
+        </span>
+      </div>
     }
   </p-card>
 </section>
