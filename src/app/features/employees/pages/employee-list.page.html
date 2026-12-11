@@ -1,0 +1,44 @@
+@if (loading) {
+  <app-loading-state message="Loading employees..." />
+} @else if (errorMessage) {
+  <app-error-state [message]="errorMessage" (retry)="loadEmployees()" />
+} @else {
+  <div class="flex flex-col gap-6">
+    <header>
+      <h1 class="text-slate-900">Employees</h1>
+      <p class="mt-2 text-sm text-slate-600">
+        Search, filter, and review employee performance.
+      </p>
+    </header>
+
+    <app-employee-filters
+      [departments]="departments"
+      (filtersChange)="updateFilters($event)"
+      (sortChange)="updateSort($event)"
+    />
+
+    @if (!employees.length) {
+      <app-empty-state
+        title="No employees yet"
+        message="Employees will appear here once they are added."
+      />
+    } @else if (!rows.length) {
+      <app-empty-state
+        title="No Records Found"
+        message="Try changing your search or filters, or reset them to see all employees."
+      />
+    } @else {
+      <section class="min-w-0 rounded-app border border-app-border bg-white">
+        <div class="border-b border-app-border px-4 py-3 text-sm text-slate-600 sm:px-5">
+          Showing {{ rows.length }} employee{{ rows.length === 1 ? '' : 's' }}
+        </div>
+        <app-employee-table
+          class="block min-w-0"
+          [rows]="rows"
+          [first]="first"
+          (pageChange)="first = $event"
+        />
+      </section>
+    }
+  </div>
+}

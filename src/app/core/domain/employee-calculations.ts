@@ -55,7 +55,7 @@ export function sortEmployees(
   });
 }
 
-function getEmployeeScore(
+export function getEmployeeScore(
   employeeId: number,
   records: readonly Performance[] | null | undefined,
 ): number | undefined {

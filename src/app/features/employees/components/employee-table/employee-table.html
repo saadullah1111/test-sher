@@ -1,0 +1,59 @@
+<p-table
+  [value]="rows"
+  [paginator]="true"
+  [rows]="10"
+  [rowsPerPageOptions]="[5, 10, 20]"
+  paginatorDropdownAppendTo="body"
+  [first]="first"
+  responsiveLayout="scroll"
+  [tableStyle]="{ 'min-width': '64rem' }"
+  (onPage)="pageChange.emit($event.first)"
+>
+  <ng-template #header>
+    <tr>
+      <th scope="col">Employee</th>
+      <th scope="col">Department</th>
+      <th scope="col">Designation</th>
+      <th scope="col">Status</th>
+      <th scope="col">Latest score</th>
+      <th scope="col">Report</th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-row>
+    <tr>
+      <td>
+        <p class="font-medium text-slate-900">{{ row.employee.name }}</p>
+        <p class="text-sm text-slate-500">
+          {{ row.employee.employeeCode }} | ID {{ row.employee.id }}
+        </p>
+      </td>
+      <td>{{ row.departmentName }}</td>
+      <td>{{ row.employee.designation }}</td>
+      <td>
+        <p-tag
+          [value]="row.employee.status"
+          [severity]="getStatusSeverity(row.employee.status)"
+          [rounded]="true"
+        />
+      </td>
+      <td>
+        @if (row.latestScore !== undefined) {
+          <span class="font-semibold text-slate-800">{{ row.latestScore }}</span>
+          <span class="text-slate-500"> / 100</span>
+        } @else {
+          <span class="text-slate-500">N/A</span>
+        }
+      </td>
+      <td>
+        <a
+          [routerLink]="['/employees', row.employee.id]"
+          class="inline-flex items-center gap-2 font-medium text-brand hover:underline"
+        >
+          <i class="pi pi-eye" aria-hidden="true"></i>
+          View
+        </a>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

@@ -1,0 +1,109 @@
+<section class="rounded-app border border-app-border bg-white p-4 sm:p-5">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-semibold text-slate-900">Find employees</h2>
+      <p class="mt-1 text-sm text-slate-500">Search and combine filters to narrow the list.</p>
+    </div>
+    <p-button
+      label="Reset filters"
+      icon="pi pi-filter-slash"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="resetFilters()"
+    />
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="sm:col-span-2">
+      <label for="employee-search" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Search
+      </label>
+      <div class="relative">
+        <i
+          class="pi pi-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          aria-hidden="true"
+        ></i>
+        <input
+          id="employee-search"
+          pInputText
+          [formControl]="searchControl"
+          class="w-full pl-10"
+          placeholder="Name, employee code, or ID"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="department-filter" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Department
+      </label>
+      <p-select
+        inputId="department-filter"
+        [options]="departments"
+        optionLabel="name"
+        optionValue="id"
+        [formControl]="departmentControl"
+        placeholder="All departments"
+        [showClear]="true"
+        class="w-full"
+      />
+    </div>
+
+    <div>
+      <label for="status-filter" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Status
+      </label>
+      <p-select
+        inputId="status-filter"
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="statusControl"
+        placeholder="All statuses"
+        [showClear]="true"
+        class="w-full"
+      />
+    </div>
+
+    <div>
+      <label for="score-filter" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Performance score
+      </label>
+      <p-select
+        inputId="score-filter"
+        [options]="scoreRangeOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="scoreRangeControl"
+        placeholder="Any score"
+        [showClear]="true"
+        class="w-full"
+      />
+    </div>
+
+    <div>
+      <label for="sort-by" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Sort by
+      </label>
+      <p-select
+        inputId="sort-by"
+        [options]="sortOptions"
+        optionLabel="label"
+        optionValue="value"
+        [formControl]="sortByControl"
+        class="w-full"
+      />
+    </div>
+
+    <div class="flex items-end">
+      <p-button
+        [label]="sortDirectionControl.value === 'asc' ? 'Ascending' : 'Descending'"
+        [icon]="sortDirectionControl.value === 'asc' ? 'pi pi-sort-amount-up-alt' : 'pi pi-sort-amount-down'"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="toggleSortDirection()"
+      />
+    </div>
+  </div>
+</section>
