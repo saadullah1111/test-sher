@@ -6,3 +6,5 @@ export interface EmployeeDocument {
   mimeType: string;
   uploadedAt: string;
 }
+
+export type NewEmployeeDocument = Omit<EmployeeDocument, 'id'>;
