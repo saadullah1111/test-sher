@@ -1,0 +1,81 @@
+<div class="flex flex-col gap-6">
+  <section class="overflow-hidden rounded-app border border-app-border bg-white">
+    <header class="border-b border-app-border px-5 py-4">
+      <h2 class="text-lg font-semibold text-slate-900">Performance and attendance</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        A highlight marks the better result. Missing values are not compared.
+      </p>
+    </header>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[42rem] text-left text-sm">
+        <thead class="bg-slate-50 text-slate-600">
+          <tr>
+            <th scope="col" class="px-5 py-3 font-medium">Metric</th>
+            <th scope="col" class="px-5 py-3 font-medium">{{ first.employee.name }}</th>
+            <th scope="col" class="px-5 py-3 font-medium">{{ second.employee.name }}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-app-border">
+          @for (metric of metrics; track metric.label) {
+            <tr>
+              <th scope="row" class="px-5 py-4 font-medium text-slate-700">
+                {{ metric.label }}
+              </th>
+              <td
+                class="px-5 py-4 text-slate-700"
+                [class.bg-emerald-50]="
+                  getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'first'
+                "
+              >
+                @if (metric.firstValue !== undefined) {
+                  {{ metric.firstValue | number: metric.format }}{{ metric.suffix }}
+                } @else {
+                  <span class="text-slate-400">N/A</span>
+                }
+              </td>
+              <td
+                class="px-5 py-4 text-slate-700"
+                [class.bg-emerald-50]="
+                  getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'second'
+                "
+              >
+                @if (metric.secondValue !== undefined) {
+                  {{ metric.secondValue | number: metric.format }}{{ metric.suffix }}
+                } @else {
+                  <span class="text-slate-400">N/A</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-app border border-app-border bg-white p-5 sm:p-6">
+    <header class="mb-5">
+      <h2 class="text-lg font-semibold text-slate-900">Monthly score trends</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Missing months appear as gaps; scores use a 0–100 scale.
+      </p>
+    </header>
+
+    <div class="relative h-72">
+      <canvas
+        #trendCanvas
+        role="img"
+        aria-label="Monthly performance trends for both employees"
+        [attr.aria-hidden]="months.length ? null : 'true'"
+      ></canvas>
+      @if (!months.length) {
+        <p
+          class="absolute inset-0 grid place-items-center rounded-app bg-slate-50 p-5 text-sm text-slate-600"
+          role="status"
+        >
+          No valid monthly scores are available to compare.
+        </p>
+      }
+    </div>
+  </section>
+</div>

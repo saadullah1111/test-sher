@@ -1,0 +1,68 @@
+<div class="flex flex-col gap-6">
+  <header>
+    <h1 class="text-slate-900">Employee comparison</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      Compare recent performance and attendance for two employees.
+    </p>
+  </header>
+
+  @if (loadingEmployees) {
+    <app-loading-state message="Loading employees..." />
+  } @else if (employeeError) {
+    <app-error-state [message]="employeeError" (retry)="loadEmployees()" />
+  } @else if (employees.length < 2) {
+    <app-empty-state
+      title="Not enough employees"
+      message="At least two employees are needed to compare performance."
+    />
+  } @else {
+    <section
+      class="grid gap-4 rounded-app border border-app-border bg-white p-4 sm:grid-cols-2 sm:p-5"
+    >
+      <div>
+        <label for="first-employee" class="mb-1.5 block text-sm font-medium text-slate-700">
+          First employee
+        </label>
+        <p-select
+          inputId="first-employee"
+          [options]="employeeOptions"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="firstEmployeeId"
+          (ngModelChange)="onFirstEmployeeChange($event)"
+          placeholder="Choose an employee"
+          class="w-full"
+        />
+      </div>
+
+      <div>
+        <label for="second-employee" class="mb-1.5 block text-sm font-medium text-slate-700">
+          Second employee
+        </label>
+        <p-select
+          inputId="second-employee"
+          [options]="secondEmployeeOptions"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="secondEmployeeId"
+          (ngModelChange)="onSecondEmployeeChange($event)"
+          placeholder="Choose a different employee"
+          class="w-full"
+        />
+      </div>
+    </section>
+
+    @if (loadingComparison) {
+      <app-loading-state message="Loading comparison..." />
+    } @else if (comparisonError) {
+      <app-error-state [message]="comparisonError" (retry)="retryComparison()" />
+    } @else if (firstComparison && secondComparison) {
+      <app-employee-comparison-results [first]="firstComparison" [second]="secondComparison" />
+    } @else {
+      <app-empty-state
+        title="Choose two employees"
+        message="Select two different employees to see their comparison."
+      />
+    }
+  }
+</div>
