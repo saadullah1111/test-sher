@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.shell-frame {
+  min-height: 100vh;
+}
+
+.shell-sidebar {
+  position: fixed;
+  inset: 8px auto 8px 8px;
+  width: 16rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.shell-topbar {
+  position: sticky;
+  top: 8px;
+  z-index: 30;
+  margin: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.shell-content {
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .shell-content {
+    padding-left: 16.5rem;
+  }
+}

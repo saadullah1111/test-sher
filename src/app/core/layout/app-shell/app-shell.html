@@ -1,45 +1,53 @@
-<div class="min-h-screen bg-slate-50 md:pl-64">
-  <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-brand text-white md:flex">
+<div class="shell-frame">
+  <aside class="shell-sidebar z-40 hidden flex-col bg-white text-slate-700 md:flex">
     <a
       routerLink="/dashboard"
-      class="flex items-center gap-3 px-6 py-6"
+      class="flex items-center gap-3 px-5 py-6"
       aria-label="Go to dashboard"
     >
-      <span>
-        <span class="block text-base text-center font-semibold">Employee Performance</span>
-        <span class="block text-xs text-center text-white/75">Management Portal</span>
+      <span
+        class="flex size-10 shrink-0 items-center justify-center rounded-app bg-brand text-white"
+        aria-hidden="true"
+      >
+        <i class="pi pi-chart-line text-lg"></i>
+      </span>
+      <span class="min-w-0">
+        <span class="block truncate text-sm font-semibold text-slate-900"
+          >Employee Performance</span
+        >
+        <span class="block text-xs text-slate-500">Management Portal</span>
       </span>
     </a>
 
-    <nav aria-label="Main navigation" class="flex flex-col gap-2 px-4 py-4">
+    <nav aria-label="Main navigation" class="flex flex-col gap-1 px-3 py-4">
       <a
         routerLink="/dashboard"
-        routerLinkActive="bg-white/15"
+        routerLinkActive="bg-slate-100 text-slate-900"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+        class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
       >
-        <i class="pi pi-home mr-3" aria-hidden="true"></i>
+        <i class="pi pi-home mr-3 text-base" aria-hidden="true"></i>
         Dashboard
       </a>
       <a
         routerLink="/employees"
-        routerLinkActive="bg-white/15"
-        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+        routerLinkActive="bg-slate-100 text-slate-900"
+        class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
       >
-        <i class="pi pi-users mr-3" aria-hidden="true"></i>
+        <i class="pi pi-users mr-3 text-base" aria-hidden="true"></i>
         Employees
       </a>
       <a
         routerLink="/comparison"
-        routerLinkActive="bg-white/15"
-        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+        routerLinkActive="bg-slate-100 text-slate-900"
+        class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
       >
-        <i class="pi pi-chart-bar mr-3" aria-hidden="true"></i>
+        <i class="pi pi-chart-bar mr-3 text-base" aria-hidden="true"></i>
         Comparison
       </a>
     </nav>
 
-    <div class="mt-auto border-t border-white/20 px-6 py-5 text-xs text-white/75">
+    <div class="mt-auto border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
       Employee Management
     </div>
   </aside>
@@ -47,72 +55,107 @@
   <p-drawer
     [(visible)]="sidebarOpen"
     position="left"
-    styleClass="w-64 border-0 bg-brand"
+    styleClass="w-64 border-0"
     [modal]="true"
     [closable]="false"
   >
     <ng-template #headless>
-      <div class="flex h-full flex-col bg-brand text-white">
-        <div class="flex items-center justify-between gap-3 px-6 py-6">
-          <span>
-            <span class="block text-base font-semibold">Employee Performance</span>
-            <span class="block text-xs text-white/75">Management Portal</span>
+      <div class="flex h-full flex-col bg-white text-slate-700">
+        <div class="flex items-center justify-between gap-3 px-5 py-6">
+          <span class="flex min-w-0 items-center gap-3">
+            <span
+              class="flex size-10 shrink-0 items-center justify-center rounded-app bg-brand text-white"
+              aria-hidden="true"
+            >
+              <i class="pi pi-chart-line text-lg"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-semibold text-slate-900">
+                Employee Performance
+              </span>
+              <span class="block text-xs text-slate-500">Management Portal</span>
+            </span>
           </span>
           <p-button
-            label="Close"
             icon="pi pi-times"
+            ariaLabel="Close navigation menu"
             severity="secondary"
             [text]="true"
-            styleClass="text-white"
+            [rounded]="true"
+            styleClass="text-slate-600"
             (onClick)="closeSidebar()"
           />
         </div>
 
-        <nav aria-label="Main navigation" class="flex flex-col gap-2 px-4 py-4">
+        <nav aria-label="Main navigation" class="flex flex-col gap-1 px-3 py-4">
           <a
             routerLink="/dashboard"
-            routerLinkActive="bg-white/15"
+            routerLinkActive="bg-slate-100 text-slate-900"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
             (click)="closeSidebar()"
           >
-            <i class="pi pi-home mr-3" aria-hidden="true"></i>
+            <i class="pi pi-home mr-3 text-base" aria-hidden="true"></i>
             Dashboard
           </a>
           <a
             routerLink="/employees"
-            routerLinkActive="bg-white/15"
-            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            routerLinkActive="bg-slate-100 text-slate-900"
+            class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
             (click)="closeSidebar()"
           >
-            <i class="pi pi-users mr-3" aria-hidden="true"></i>
+            <i class="pi pi-users mr-3 text-base" aria-hidden="true"></i>
             Employees
           </a>
           <a
             routerLink="/comparison"
-            routerLinkActive="bg-white/15"
-            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            routerLinkActive="bg-slate-100 text-slate-900"
+            class="flex items-center rounded-app px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
             (click)="closeSidebar()"
           >
-            <i class="pi pi-chart-bar mr-3" aria-hidden="true"></i>
+            <i class="pi pi-chart-bar mr-3 text-base" aria-hidden="true"></i>
             Comparison
           </a>
         </nav>
+
+        <div class="mt-auto border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
+          Employee Management
+        </div>
       </div>
     </ng-template>
   </p-drawer>
 
-  <div class="min-h-screen">
-    <header class="flex items-center gap-4 border-b border-app-border bg-white px-4 py-3 md:hidden">
-      <p-button
-        label="Menu"
-        icon="pi pi-bars"
-        ariaLabel="Open navigation menu"
-        severity="secondary"
-        [text]="true"
-        (onClick)="openSidebar()"
-      />
-      <span class="font-semibold text-slate-900">Employee Performance</span>
+  <div class="shell-content">
+    <header
+      class="shell-topbar flex min-h-16 items-center justify-between gap-4 bg-white px-4 py-3 sm:px-6 lg:px-8"
+    >
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="md:hidden">
+          <p-button
+            icon="pi pi-bars"
+            ariaLabel="Open navigation menu"
+            severity="secondary"
+            [text]="true"
+            [rounded]="true"
+            styleClass="text-slate-700"
+            (onClick)="openSidebar()"
+          />
+        </span>
+        <h1 class="truncate text-base font-semibold text-slate-900">{{ screenTitle }}</h1>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-3">
+        <span
+          class="flex size-9 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
+          aria-hidden="true"
+        >
+          SM
+        </span>
+        <span class="hidden sm:block">
+          <span class="block text-sm font-medium text-slate-900">Sher Muhammad</span>
+          <span class="block text-xs text-slate-500">Administrator</span>
+        </span>
+      </div>
     </header>
 
     <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
