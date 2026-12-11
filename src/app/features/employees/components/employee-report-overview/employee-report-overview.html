@@ -5,9 +5,11 @@
       <h1 class="mt-1 text-2xl font-semibold text-slate-900">{{ employee.name }}</h1>
       <p class="mt-1 text-slate-600">{{ employee.designation }}</p>
     </div>
-    <span class="w-fit rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
-      {{ employee.status }}
-    </span>
+    <p-tag
+      [value]="employee.status"
+      [severity]="getStatusSeverity(employee.status)"
+      [rounded]="true"
+    />
   </header>
 
   <dl class="grid gap-4 py-5 text-sm sm:grid-cols-2 lg:grid-cols-4">

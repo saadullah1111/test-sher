@@ -14,6 +14,7 @@ import { Attendance } from '../../../core/models/attendance.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
 import { Task } from '../../../core/models/task.model';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state';
 import { ErrorStateComponent } from '../../../shared/components/error-state/error-state';
 import { LoadingStateComponent } from '../../../shared/components/loading-state/loading-state';
 import { EmployeeDocumentsComponent } from '../../documents/components/employee-documents/employee-documents';
@@ -24,6 +25,7 @@ import { EmployeeReportFacade } from '../data-access/employee-report.facade';
 @Component({
   selector: 'app-employee-report-page',
   imports: [
+    EmptyStateComponent,
     ErrorStateComponent,
     EmployeePerformanceChartComponent,
     EmployeeDocumentsComponent,

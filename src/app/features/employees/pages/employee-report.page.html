@@ -19,7 +19,23 @@
       [scoreChange]="scoreChange"
     />
 
-    <app-employee-performance-chart [performances]="performances" />
+    @if (employee.status === 'Inactive') {
+      <p
+        class="rounded-app border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+        role="status"
+      >
+        This employee is inactive. Historical report data is shown where available.
+      </p>
+    }
+
+    @if (latestPerformance || latestAttendance) {
+      <app-employee-performance-chart [performances]="performances" />
+    } @else {
+      <app-empty-state
+        title="No report data"
+        message="No performance or attendance data is available for this employee yet."
+      />
+    }
 
     <app-employee-documents [employeeId]="employee.id" />
 

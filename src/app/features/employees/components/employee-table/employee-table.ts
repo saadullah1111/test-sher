@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 
-import { EmployeeStatus } from '../../../../core/models/employee.model';
+import { getEmployeeStatusSeverity } from '../../employee-status';
 import { EmployeeListRow } from '../../models/employee-list-row.model';
 
 @Component({
@@ -16,11 +16,5 @@ export class EmployeeTableComponent {
   @Input() first = 0;
   @Output() pageChange = new EventEmitter<number>();
 
-  getStatusSeverity(status: EmployeeStatus): 'success' | 'warn' | 'secondary' {
-    if (status === 'Active') {
-      return 'success';
-    }
-
-    return status === 'On Leave' ? 'warn' : 'secondary';
-  }
+  protected readonly getStatusSeverity = getEmployeeStatusSeverity;
 }
