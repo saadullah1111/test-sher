@@ -11,8 +11,8 @@
   position: fixed;
   inset: 8px auto 8px 8px;
   width: 16rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
 }
 
 .shell-topbar {
@@ -20,8 +20,8 @@
   top: 8px;
   z-index: 30;
   margin: 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
 }
 
 .shell-content {

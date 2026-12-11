@@ -8,8 +8,8 @@
 :root {
   --app-theme-color: #1e65bd;
   --app-secondary-color: #ddecff;
-  --border-radius: 5px;
-  --border-color: #dadada;
+  --border-radius: 12px;
+  --border-color: #e2e8f0;
 }
 
 @theme {
@@ -67,4 +67,9 @@
     font-weight: 600;
     line-height: 1.55;
   }
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background-color: var(--app-theme-color);
+  color: #fff;
 }

@@ -1,22 +1,46 @@
-<p-card header="Top performer(s)">
+<p-card>
   @if (performers.length) {
-    <ul class="divide-y divide-app-border">
-      @for (performer of performers; track performer.employeeId) {
-        <li class="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-          <div>
-            <p class="font-semibold text-slate-900">{{ performer.name }}</p>
-            <p class="text-sm text-slate-500">{{ performer.designation }}</p>
-          </div>
-          <span
-            class="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand"
-          >
-            <i class="pi pi-trophy" aria-hidden="true"></i>
-            {{ performer.score }} / 100
-          </span>
-        </li>
-      }
-    </ul>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <span
+        class="grid size-16 shrink-0 place-items-center self-start rounded-full bg-brand-soft text-brand sm:size-20 sm:self-auto"
+        aria-hidden="true"
+      >
+        <i class="pi pi-trophy text-3xl"></i>
+      </span>
+      <div class="min-w-0 flex-1 sm:border-l sm:border-app-border sm:pl-5">
+        <h2 class="text-base font-semibold text-slate-700">Top performer(s)</h2>
+        <ul class="mt-2 flex flex-col gap-3">
+          @for (performer of performers; track performer.employeeId) {
+            <li class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <p class="truncate font-semibold text-slate-900">{{ performer.name }}</p>
+                <p class="truncate text-sm text-slate-500">{{ performer.designation }}</p>
+              </div>
+              <span
+                class="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand"
+              >
+                <i class="pi pi-trophy" aria-hidden="true"></i>
+                {{ performer.score }} / 100
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
   } @else {
-    <p class="text-sm text-slate-500">No active employees have a valid performance score.</p>
+    <div class="flex items-center gap-4">
+      <span
+        class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-trophy text-3xl"></i>
+      </span>
+      <div class="border-l border-app-border pl-5">
+        <h2 class="text-base font-semibold text-slate-700">Top performer(s)</h2>
+        <p class="mt-2 text-sm text-slate-500">
+          No active employees have a valid performance score.
+        </p>
+      </div>
+    </div>
   }
 </p-card>

@@ -4,11 +4,11 @@ import Aura from '@primeuix/themes/aura';
 export const AppTheme = definePreset(Aura, {
   primitive: {
     borderRadius: {
-      xs: '5px',
-      sm: '5px',
-      md: '5px',
-      lg: '5px',
-      xl: '5px',
+      xs: '12px',
+      sm: '12px',
+      md: '12px',
+      lg: '12px',
+      xl: '12px',
     },
   },
   semantic: {
@@ -40,10 +40,10 @@ export const AppTheme = definePreset(Aura, {
           activeColor: '{primary.700}',
         },
         content: {
-          borderColor: '#dadada',
+          borderColor: '#e2e8f0',
         },
         formField: {
-          borderColor: '#dadada',
+          borderColor: '#e2e8f0',
           hoverBorderColor: '#9b9b9b',
           focusBorderColor: '{primary.color}',
           fontSize: '0.875rem',

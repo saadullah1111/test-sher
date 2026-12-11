@@ -1,18 +1,27 @@
-<p-card header="Employees by department">
+<p-card>
+  <header class="mb-4 flex items-center gap-3 border-b border-app-border pb-3">
+    <i class="pi pi-sitemap text-xl text-brand" aria-hidden="true"></i>
+    <h2 class="text-base font-semibold text-slate-900">Employees by department</h2>
+  </header>
+
   @if (departments.length) {
-    <ul class="space-y-4">
+    <ul class="grid gap-x-6 gap-y-4 lg:grid-cols-2">
       @for (department of departments; track department.id) {
-        <li>
-          <div class="mb-1.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-slate-800">{{ department.name }}</span>
-            <span class="text-sm text-slate-600">{{ department.employeeCount }}</span>
+        <li class="flex items-center gap-3">
+          <div class="min-w-0 flex-1">
+            <p class="mb-2 truncate font-medium text-slate-800">{{ department.name }}</p>
+            <p-progressbar
+              [value]="department.percentage"
+              [showValue]="false"
+              [style]="{ height: '0.5rem' }"
+              [attr.aria-label]="department.name + ' employee share'"
+            />
           </div>
-          <p-progressbar
-            [value]="department.percentage"
-            [showValue]="false"
-            [style]="{ height: '0.5rem' }"
-            [attr.aria-label]="department.name + ' employee share'"
-          />
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
+          >
+            {{ department.employeeCount }}
+          </span>
         </li>
       }
     </ul>

@@ -1,63 +1,56 @@
-<section aria-label="Employee overview" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-  <p-card header="Total employees" class="h-full">
-    <div class="flex items-center justify-between gap-4">
-      <div>
-        <p class="text-3xl font-semibold text-slate-900">{{ totalEmployees }}</p>
+<section aria-label="Employee overview" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <p-card class="h-full">
+    <div class="flex items-center gap-4">
+      <span
+        class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-users text-2xl"></i>
+      </span>
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-slate-600">Total employees</p>
+        <p class="mt-1 text-3xl font-semibold text-slate-900">{{ totalEmployees }}</p>
         <p class="mt-1 text-sm text-slate-500">Across all employment statuses</p>
       </div>
-      <span
-        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
-        aria-hidden="true"
-      >
-        <i class="pi pi-users text-lg"></i>
-      </span>
     </div>
   </p-card>
 
-  <p-card header="Active employees" class="h-full">
-    <div class="flex items-center justify-between gap-4">
-      <div>
-        <p class="text-3xl font-semibold text-brand">{{ activeEmployees }}</p>
+  <p-card class="h-full">
+    <div class="flex items-center gap-4">
+      <span
+        class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-user-plus text-2xl"></i>
+      </span>
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-slate-600">Active employees</p>
+        <p class="mt-1 text-3xl font-semibold text-brand">{{ activeEmployees }}</p>
         <p class="mt-1 text-sm text-slate-500">Currently active team members</p>
       </div>
-      <span
-        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
-        aria-hidden="true"
-      >
-        <i class="pi pi-user-plus text-lg"></i>
-      </span>
     </div>
   </p-card>
 
-  <p-card header="Average latest score" class="h-full">
-    @if (averageScore !== undefined) {
-      <div class="flex items-center justify-between gap-4">
-        <div>
+  <p-card class="h-full">
+    <div class="flex items-center gap-4">
+      <span
+        class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
+        aria-hidden="true"
+      >
+        <i class="pi pi-chart-line text-2xl"></i>
+      </span>
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-slate-600">Average latest score</p>
+        @if (averageScore !== undefined) {
           <p class="text-3xl font-semibold text-slate-900">
             {{ averageScore | number: '1.1-1' }}<span class="ml-1 text-base font-normal">/ 100</span>
           </p>
           <p class="mt-1 text-sm text-slate-500">Active employees with a valid score</p>
-        </div>
-        <span
-          class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
-          aria-hidden="true"
-        >
-          <i class="pi pi-chart-line text-lg"></i>
-        </span>
-      </div>
-    } @else {
-      <div class="flex items-center justify-between gap-4">
-        <div>
+        } @else {
           <p class="text-3xl font-semibold text-slate-400">N/A</p>
           <p class="mt-1 text-sm text-slate-500">No valid active employee scores yet</p>
-        </div>
-        <span
-          class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"
-          aria-hidden="true"
-        >
-          <i class="pi pi-chart-line text-lg"></i>
-        </span>
+        }
       </div>
-    }
+    </div>
   </p-card>
 </section>
