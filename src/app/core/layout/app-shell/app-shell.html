@@ -1,0 +1,114 @@
+<div class="min-h-screen bg-slate-50 md:pl-64">
+  <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-brand text-white md:flex">
+    <a
+      routerLink="/dashboard"
+      class="flex items-center gap-3 px-6 py-6"
+      aria-label="Go to dashboard"
+    >
+      <span>
+        <span class="block text-base text-center font-semibold">Employee Performance</span>
+        <span class="block text-xs text-center text-white/75">Management Portal</span>
+      </span>
+    </a>
+
+    <nav aria-label="Main navigation" class="flex flex-col gap-2 px-4 py-4">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="bg-white/15"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+      >
+        Dashboard
+      </a>
+      <a
+        routerLink="/employees"
+        routerLinkActive="bg-white/15"
+        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+      >
+        Employees
+      </a>
+      <a
+        routerLink="/comparison"
+        routerLinkActive="bg-white/15"
+        class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+      >
+        Comparison
+      </a>
+    </nav>
+
+    <div class="mt-auto border-t border-white/20 px-6 py-5 text-xs text-white/75">
+      Employee Management
+    </div>
+  </aside>
+
+  <p-drawer
+    [(visible)]="sidebarOpen"
+    position="left"
+    styleClass="w-64 border-0 bg-brand"
+    [modal]="true"
+    [closable]="false"
+  >
+    <ng-template #headless>
+      <div class="flex h-full flex-col bg-brand text-white">
+        <div class="flex items-center justify-between gap-3 px-6 py-6">
+          <span>
+            <span class="block text-base font-semibold">Employee Performance</span>
+            <span class="block text-xs text-white/75">Management Portal</span>
+          </span>
+          <p-button
+            label="Close"
+            severity="secondary"
+            [text]="true"
+            styleClass="text-white"
+            (onClick)="closeSidebar()"
+          />
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-2 px-4 py-4">
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="bg-white/15"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            (click)="closeSidebar()"
+          >
+            Dashboard
+          </a>
+          <a
+            routerLink="/employees"
+            routerLinkActive="bg-white/15"
+            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            (click)="closeSidebar()"
+          >
+            Employees
+          </a>
+          <a
+            routerLink="/comparison"
+            routerLinkActive="bg-white/15"
+            class="rounded-app px-4 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+            (click)="closeSidebar()"
+          >
+            Comparison
+          </a>
+        </nav>
+      </div>
+    </ng-template>
+  </p-drawer>
+
+  <div class="min-h-screen">
+    <header class="flex items-center gap-4 border-b border-app-border bg-white px-4 py-3 md:hidden">
+      <p-button
+        label="Menu"
+        ariaLabel="Open navigation menu"
+        severity="secondary"
+        [text]="true"
+        (onClick)="openSidebar()"
+      />
+      <span class="font-semibold text-slate-900">Employee Performance</span>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <router-outlet />
+    </main>
+  </div>
+</div>

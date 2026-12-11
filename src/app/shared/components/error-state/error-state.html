@@ -1,0 +1,13 @@
+<section
+  class="rounded-app border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+  role="alert"
+>
+  <p>{{ message }}</p>
+  <button
+    type="button"
+    class="mt-4 rounded-app bg-brand px-4 py-2 font-medium text-white hover:bg-blue-800"
+    (click)="retry.emit()"
+  >
+    Try again
+  </button>
+</section>
