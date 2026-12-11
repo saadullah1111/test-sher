@@ -1,0 +1,101 @@
+<p-confirmpopup />
+
+<section class="rounded-app border border-app-border bg-white">
+  <header class="border-b border-app-border px-5 py-4">
+    <h2 class="text-lg font-semibold text-slate-900">Documents</h2>
+    <p class="mt-1 text-sm text-slate-600">
+      Add PDF, DOC, or DOCX metadata. Maximum file size: 2 MB.
+    </p>
+  </header>
+
+  <div class="flex flex-col gap-4 p-5">
+    <label for="employee-document" class="text-sm font-medium text-slate-700">
+      Choose a document
+    </label>
+    <input
+      id="employee-document"
+      type="file"
+      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-app file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:font-medium file:text-brand hover:file:brightness-95"
+      (change)="onFileSelected($event)"
+    />
+
+    @if (selectedFile; as file) {
+      <div
+        class="flex flex-col gap-3 rounded-app bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p class="break-all text-sm font-medium text-slate-800">{{ file.name }}</p>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="rounded-app border border-app-border px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white"
+            (click)="removeSelectedFile()"
+          >
+            Remove
+          </button>
+          <button
+            type="button"
+            class="rounded-app bg-brand px-4 py-2 text-sm font-medium text-white hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-60"
+            [disabled]="uploading"
+            (click)="uploadDocument()"
+          >
+            {{ uploading ? 'Saving...' : 'Save document' }}
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (feedbackMessage) {
+      <p
+        class="text-sm"
+        [class.text-red-700]="feedbackIsError"
+        [class.text-green-700]="!feedbackIsError"
+        [attr.role]="feedbackIsError ? 'alert' : 'status'"
+      >
+        {{ feedbackMessage }}
+      </p>
+    }
+
+    <div class="border-t border-app-border pt-4">
+      <h3 class="font-medium text-slate-900">Uploaded documents</h3>
+
+      @if (loading) {
+        <div class="mt-4"><app-loading-state message="Loading documents..." /></div>
+      } @else if (errorMessage) {
+        <div
+          class="mt-4 rounded-app border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          role="alert"
+        >
+          <p>{{ errorMessage }}</p>
+          <button type="button" class="mt-3 font-medium underline" (click)="retryLoading()">
+            Try again
+          </button>
+        </div>
+      } @else if (!documents.length) {
+        <p class="mt-3 text-sm text-slate-600">No documents uploaded for this employee.</p>
+      } @else {
+        <ul class="mt-2 divide-y divide-app-border">
+          @for (document of documents; track document.id) {
+            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="min-w-0">
+                <p class="break-all text-sm font-medium text-slate-900">{{ document.fileName }}</p>
+                <p class="mt-1 text-xs text-slate-500">
+                  {{ document.size / 1024 | number: '1.0-0' }} KB ·
+                  {{ document.uploadedAt | date: 'mediumDate' }}
+                </p>
+              </div>
+              <button
+                type="button"
+                class="w-fit rounded-app border border-red-200 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                [disabled]="deletingDocumentId !== null"
+                (click)="confirmDelete($event, document)"
+              >
+                {{ deletingDocumentId === document.id ? 'Deleting...' : 'Delete' }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

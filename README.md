@@ -31,9 +31,15 @@ npm start
 
 The app runs at `http://localhost:4200/`; JSON Server runs at `http://localhost:3000/`.
 
+## Document upload limitation
+
+Document upload is simulated: the app sends document metadata (employee ID, filename, size, MIME
+type, and upload date) to JSON Server. It does not upload or store the file's binary contents.
+
 ## Build and tests
 
 ```bash
 npm run build
 npm test
 ```
+

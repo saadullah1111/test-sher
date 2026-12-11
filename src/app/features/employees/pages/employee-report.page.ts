@@ -16,6 +16,7 @@ import { Performance } from '../../../core/models/performance.model';
 import { Task } from '../../../core/models/task.model';
 import { ErrorStateComponent } from '../../../shared/components/error-state/error-state';
 import { LoadingStateComponent } from '../../../shared/components/loading-state/loading-state';
+import { EmployeeDocumentsComponent } from '../../documents/components/employee-documents/employee-documents';
 import { EmployeePerformanceChartComponent } from '../components/employee-performance-chart/employee-performance-chart';
 import { EmployeeReportOverviewComponent } from '../components/employee-report-overview/employee-report-overview';
 import { EmployeeReportFacade } from '../data-access/employee-report.facade';
@@ -25,6 +26,7 @@ import { EmployeeReportFacade } from '../data-access/employee-report.facade';
   imports: [
     ErrorStateComponent,
     EmployeePerformanceChartComponent,
+    EmployeeDocumentsComponent,
     EmployeeReportOverviewComponent,
     LoadingStateComponent,
     RouterLink,

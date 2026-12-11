@@ -4,6 +4,7 @@ import { ActivatedRoute, ParamMap, convertToParamMap, provideRouter } from '@ang
 import { BehaviorSubject, Subject, of, throwError } from 'rxjs';
 
 import { Attendance } from '../../../core/models/attendance.model';
+import { DocumentApiService } from '../../../core/data-access/document-api.service';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
 import { Task } from '../../../core/models/task.model';
@@ -65,9 +66,27 @@ describe('EmployeeReportPageComponent', () => {
 
   let routeParams: BehaviorSubject<ParamMap>;
   let facade: jasmine.SpyObj<EmployeeReportFacade>;
+  let documentApi: jasmine.SpyObj<DocumentApiService>;
 
   beforeEach(async () => {
     routeParams = new BehaviorSubject(convertToParamMap({ id: '101' }));
+    documentApi = jasmine.createSpyObj<DocumentApiService>('DocumentApiService', [
+      'getForEmployee',
+      'createDocument',
+      'deleteDocument',
+    ]);
+    documentApi.getForEmployee.and.returnValue(of([]));
+    documentApi.createDocument.and.returnValue(
+      of({
+        id: 1,
+        employeeId: 101,
+        fileName: 'report.pdf',
+        size: 10,
+        mimeType: 'application/pdf',
+        uploadedAt: '2026-09-30T00:00:00.000Z',
+      }),
+    );
+    documentApi.deleteDocument.and.returnValue(of(undefined));
     facade = jasmine.createSpyObj<EmployeeReportFacade>('EmployeeReportFacade', [
       'getRequiredData',
       'getTasks',
@@ -79,6 +98,7 @@ describe('EmployeeReportPageComponent', () => {
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { paramMap: routeParams.asObservable() } },
         { provide: EmployeeReportFacade, useValue: facade },
+        { provide: DocumentApiService, useValue: documentApi },
       ],
     }).compileComponents();
   });
