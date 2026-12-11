@@ -32,18 +32,22 @@ export function getPerformanceChartData(
     return { months: [], scores: [] };
   }
 
-  const firstMonthIndex = Number(firstMonth.slice(0, 4)) * 12 + Number(firstMonth.slice(5, 7)) - 1;
-  const lastMonthIndex = Number(lastMonth.slice(0, 4)) * 12 + Number(lastMonth.slice(5, 7)) - 1;
   const months: string[] = [];
   const scores: (number | null)[] = [];
+  let year = Number(firstMonth.slice(0, 4));
+  let month = Number(firstMonth.slice(5, 7));
 
-  for (let monthIndex = firstMonthIndex; monthIndex <= lastMonthIndex; monthIndex++) {
-    const year = Math.floor(monthIndex / 12);
-    const month = (monthIndex % 12) + 1;
+  while (`${year}-${String(month).padStart(2, '0')}` <= lastMonth) {
     const label = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}`;
 
     months.push(label);
     scores.push(scoresByMonth.get(label) ?? null);
+
+    month++;
+    if (month > 12) {
+      month = 1;
+      year++;
+    }
   }
 
   return { months, scores };
