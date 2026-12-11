@@ -3,6 +3,7 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription, distinctUntilChanged, map } from 'rxjs';
+import { TagModule } from 'primeng/tag';
 
 import { getLatestAttendance } from '../../../core/domain/attendance-calculations';
 import {
@@ -32,6 +33,7 @@ import { EmployeeReportFacade } from '../data-access/employee-report.facade';
     EmployeeReportOverviewComponent,
     LoadingStateComponent,
     RouterLink,
+    TagModule,
   ],
   templateUrl: './employee-report.page.html',
 })
@@ -53,6 +55,14 @@ export class EmployeeReportPageComponent implements OnInit {
   tasksLoading = true;
   errorMessage = '';
   tasksErrorMessage = '';
+
+  protected getTaskStatusSeverity(status: Task['status']): 'success' | 'info' | 'warn' {
+    if (status === 'Completed') {
+      return 'success';
+    }
+
+    return status === 'In Progress' ? 'info' : 'warn';
+  }
 
   ngOnInit(): void {
     this.route.paramMap

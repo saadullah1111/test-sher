@@ -72,6 +72,9 @@ export class EmployeePerformanceChartComponent implements AfterViewInit, OnChang
         ],
       },
       options: {
+        font: {
+          family: 'Outfit',
+        },
         responsive: true,
         maintainAspectRatio: false,
         interaction: {

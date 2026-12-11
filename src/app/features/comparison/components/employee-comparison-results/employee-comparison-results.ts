@@ -188,6 +188,9 @@ export class EmployeeComparisonResultsComponent implements AfterViewInit, OnChan
         ],
       },
       options: {
+        font: {
+          family: 'Outfit',
+        },
         responsive: true,
         maintainAspectRatio: false,
         interaction: {

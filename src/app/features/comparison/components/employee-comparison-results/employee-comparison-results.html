@@ -3,7 +3,8 @@
     <header class="border-b border-app-border px-5 py-4">
       <h2 class="text-lg font-semibold text-slate-900">Performance and attendance</h2>
       <p class="mt-1 text-sm text-slate-600">
-        A highlight marks the better result. Missing values are not compared.
+        Colors distinguish comparison results; blue indicates equal values. Missing values are not
+        compared.
       </p>
     </header>
 
@@ -27,6 +28,12 @@
                 [class.bg-emerald-50]="
                   getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'first'
                 "
+                [class.bg-rose-50]="
+                  getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'second'
+                "
+                [class.bg-sky-50]="
+                  metric.firstValue !== undefined && metric.firstValue === metric.secondValue
+                "
               >
                 @if (metric.firstValue !== undefined) {
                   {{ metric.firstValue | number: metric.format }}{{ metric.suffix }}
@@ -38,6 +45,12 @@
                 class="px-5 py-4 text-slate-700"
                 [class.bg-emerald-50]="
                   getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'second'
+                "
+                [class.bg-rose-50]="
+                  getWinner(metric.firstValue, metric.secondValue, metric.lowerIsBetter) === 'first'
+                "
+                [class.bg-sky-50]="
+                  metric.firstValue !== undefined && metric.firstValue === metric.secondValue
                 "
               >
                 @if (metric.secondValue !== undefined) {
@@ -55,7 +68,10 @@
 
   <section class="rounded-app border border-app-border bg-white p-5 sm:p-6">
     <header class="mb-5">
-      <h2 class="text-lg font-semibold text-slate-900">Monthly score trends</h2>
+      <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <i class="pi pi-chart-bar text-brand" aria-hidden="true"></i>
+        Monthly score trends
+      </h2>
       <p class="mt-1 text-sm text-slate-600">
         Missing months appear as gaps; scores use a 0–100 scale.
       </p>
