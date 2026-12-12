@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Input,
@@ -17,6 +18,7 @@ import { Performance } from '../../../../core/models/performance.model';
 
 @Component({
   selector: 'app-employee-performance-chart',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './employee-performance-chart.html',
 })
 export class EmployeePerformanceChartComponent implements AfterViewInit, OnChanges, OnDestroy {

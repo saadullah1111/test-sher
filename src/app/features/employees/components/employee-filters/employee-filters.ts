@@ -1,4 +1,12 @@
-import { Component, DestroyRef, EventEmitter, Input, Output, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  EventEmitter,
+  Input,
+  Output,
+  inject,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -17,6 +25,7 @@ import {
 @Component({
   selector: 'app-employee-filters',
   imports: [ButtonModule, InputTextModule, ReactiveFormsModule, SelectModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './employee-filters.html',
 })
 export class EmployeeFiltersComponent {

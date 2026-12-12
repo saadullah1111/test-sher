@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Input,
@@ -27,6 +28,7 @@ interface ComparisonMetric {
 @Component({
   selector: 'app-employee-comparison-results',
   imports: [DecimalPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './employee-comparison-results.html',
 })
 export class EmployeeComparisonResultsComponent implements AfterViewInit, OnChanges, OnDestroy {

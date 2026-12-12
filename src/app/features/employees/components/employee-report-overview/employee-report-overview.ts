@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TagModule } from 'primeng/tag';
 
 import { MonthOverMonthChange } from '../../../../core/domain/performance-calculations';
@@ -11,6 +11,7 @@ import { getEmployeeStatusSeverity } from '../../employee-status';
 @Component({
   selector: 'app-employee-report-overview',
   imports: [DecimalPipe, TagModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './employee-report-overview.html',
 })
 export class EmployeeReportOverviewComponent {
