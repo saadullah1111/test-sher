@@ -1,7 +1,7 @@
 import { Employee } from '../models/employee.model';
 import { Performance } from '../models/performance.model';
 
-import { getLatestPerformance } from './performance-calculations';
+import { getLatestValidScore } from './performance-calculations';
 
 export function getEmployeeCountsByDepartment(
   employees: readonly Employee[] | null | undefined,
@@ -36,8 +36,8 @@ export function sortEmployees(
   }
 
   return sortedEmployees.sort((first, second) => {
-    const firstScore = getEmployeeScore(first.id, records);
-    const secondScore = getEmployeeScore(second.id, records);
+    const firstScore = getLatestValidScore(first.id, records);
+    const secondScore = getLatestValidScore(second.id, records);
 
     if (firstScore === undefined) {
       return secondScore === undefined ? first.name.localeCompare(second.name) : 1;
@@ -53,18 +53,4 @@ export function sortEmployees(
 
     return direction === 'asc' ? firstScore - secondScore : secondScore - firstScore;
   });
-}
-
-export function getEmployeeScore(
-  employeeId: number,
-  records: readonly Performance[] | null | undefined,
-): number | undefined {
-  const employeeRecords = records?.filter((record) => record?.employeeId === employeeId);
-  const latest = getLatestPerformance(employeeRecords);
-
-  if (!latest || !Number.isFinite(latest.score) || latest.score < 0 || latest.score > 100) {
-    return undefined;
-  }
-
-  return latest.score;
 }

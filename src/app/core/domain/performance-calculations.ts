@@ -8,6 +8,10 @@ export interface MonthOverMonthChange {
   percentageChange: number | undefined;
 }
 
+export function isValidScore(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
 export function getLatestPerformance(
   records: readonly Performance[] | null | undefined,
 ): Performance | undefined {
@@ -26,6 +30,20 @@ export function getLatestPerformance(
   return latest;
 }
 
+/**
+ * Score of the employee's latest month, or undefined when there is no record or the latest
+ * score is invalid. It never falls back to an older month, so a bad latest value is not hidden.
+ */
+export function getLatestValidScore(
+  employeeId: number,
+  records: readonly Performance[] | null | undefined,
+): number | undefined {
+  const employeeRecords = records?.filter((record) => record?.employeeId === employeeId);
+  const latest = getLatestPerformance(employeeRecords);
+
+  return latest && isValidScore(latest.score) ? latest.score : undefined;
+}
+
 export function getAverageLatestScore(
   employees: readonly Employee[] | null | undefined,
   records: readonly Performance[] | null | undefined,
@@ -38,14 +56,13 @@ export function getAverageLatestScore(
       continue;
     }
 
-    const employeeRecords = records?.filter((record) => record?.employeeId === employee.id);
-    const latest = getLatestPerformance(employeeRecords);
+    const score = getLatestValidScore(employee.id, records);
 
-    if (!latest || !Number.isFinite(latest.score) || latest.score < 0 || latest.score > 100) {
+    if (score === undefined) {
       continue;
     }
 
-    total += latest.score;
+    total += score;
     count++;
   }
 
@@ -64,17 +81,16 @@ export function getTopPerformers(
       continue;
     }
 
-    const employeeRecords = records?.filter((record) => record?.employeeId === employee.id);
-    const latest = getLatestPerformance(employeeRecords);
+    const score = getLatestValidScore(employee.id, records);
 
-    if (!latest || !Number.isFinite(latest.score) || latest.score < 0 || latest.score > 100) {
+    if (score === undefined) {
       continue;
     }
 
-    if (highestScore === undefined || latest.score > highestScore) {
-      highestScore = latest.score;
+    if (highestScore === undefined || score > highestScore) {
+      highestScore = score;
       topPerformers = [employee];
-    } else if (latest.score === highestScore) {
+    } else if (score === highestScore) {
       topPerformers.push(employee);
     }
   }
@@ -93,14 +109,9 @@ export function getEmployeesBelowScore(
       continue;
     }
 
-    const employeeRecords = records?.filter((record) => record?.employeeId === employee.id);
-    const latest = getLatestPerformance(employeeRecords);
+    const score = getLatestValidScore(employee.id, records);
 
-    if (!latest || !Number.isFinite(latest.score) || latest.score < 0 || latest.score > 100) {
-      continue;
-    }
-
-    if (latest.score < 60) {
+    if (score !== undefined && score < 60) {
       lowScoreEmployees.push(employee);
     }
   }
@@ -112,14 +123,7 @@ export function getMonthOverMonthChange(
   records: readonly Performance[] | null | undefined,
 ): MonthOverMonthChange | undefined {
   const validRecords = (records ?? [])
-    .filter(
-      (record) =>
-        record &&
-        isValidMonth(record.month) &&
-        Number.isFinite(record.score) &&
-        record.score >= 0 &&
-        record.score <= 100,
-    )
+    .filter((record) => record && isValidMonth(record.month) && isValidScore(record.score))
     .sort((first, second) => first.month.localeCompare(second.month));
 
   if (validRecords.length < 2) {

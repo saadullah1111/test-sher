@@ -1,6 +1,7 @@
 import { Performance } from '../models/performance.model';
 
 import { isValidMonth } from './date-utils';
+import { isValidScore } from './performance-calculations';
 
 export interface PerformanceChartData {
   months: string[];
@@ -13,13 +14,7 @@ export function getPerformanceChartData(
   const scoresByMonth = new Map<string, number>();
 
   for (const record of records ?? []) {
-    if (
-      record &&
-      isValidMonth(record.month) &&
-      Number.isFinite(record.score) &&
-      record.score >= 0 &&
-      record.score <= 100
-    ) {
+    if (record && isValidMonth(record.month) && isValidScore(record.score)) {
       scoresByMonth.set(record.month, record.score);
     }
   }

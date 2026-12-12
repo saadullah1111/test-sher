@@ -2,12 +2,13 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { getEmployeeScore, sortEmployees } from '../../../core/domain/employee-calculations';
+import { sortEmployees } from '../../../core/domain/employee-calculations';
 import {
   EmployeeListFilters,
   EmployeeSort,
   filterEmployees,
 } from '../../../core/domain/employee-filtering';
+import { getLatestValidScore } from '../../../core/domain/performance-calculations';
 import { Department } from '../../../core/models/department.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
@@ -63,7 +64,7 @@ export class EmployeeListPageComponent implements OnInit {
       departmentName:
         this.departments.find((department) => department.id === employee.departmentId)?.name ??
         'Unknown',
-      latestScore: getEmployeeScore(employee.id, this.performances),
+      latestScore: getLatestValidScore(employee.id, this.performances),
     }));
   }
 

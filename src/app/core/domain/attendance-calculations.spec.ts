@@ -1,4 +1,6 @@
-import { getLatestAttendance } from './attendance-calculations';
+import { Attendance } from '../models/attendance.model';
+import { Employee } from '../models/employee.model';
+import { getEmployeesBelowAttendance, getLatestAttendance } from './attendance-calculations';
 
 describe('getLatestAttendance', () => {
   it('returns the latest valid month without mutating the input', () => {
@@ -39,5 +41,49 @@ describe('getLatestAttendance', () => {
 
   it('returns undefined when there are no attendance records', () => {
     expect(getLatestAttendance([])).toBeUndefined();
+  });
+});
+
+describe('getEmployeesBelowAttendance', () => {
+  const createEmployee = (id: number): Employee => ({
+    id,
+    employeeCode: `EMP-${id}`,
+    name: `Employee ${id}`,
+    email: `employee${id}@example.com`,
+    departmentId: 1,
+    designation: 'Developer',
+    joiningDate: '2024-01-01',
+    status: 'Active',
+    manager: 'Manager',
+  });
+  const createAttendance = (
+    id: number,
+    employeeId: number,
+    month: string,
+    attendancePercentage: number,
+  ): Attendance => ({
+    id,
+    employeeId,
+    month,
+    workingDays: 20,
+    presentDays: 20,
+    lateDays: 0,
+    attendancePercentage,
+  });
+
+  it('returns employees whose latest attendance is below 75% and ignores missing or invalid data', () => {
+    const employees = [101, 102, 103, 104, 105].map(createEmployee);
+    const records = [
+      createAttendance(1, 101, '2026-08', 95),
+      createAttendance(2, 101, '2026-09', 70),
+      createAttendance(3, 102, '2026-09', 75),
+      createAttendance(4, 103, '2026-09', Number.NaN),
+      createAttendance(5, 104, '2026-09', 120),
+    ];
+
+    expect(getEmployeesBelowAttendance(employees, records).map((employee) => employee.id)).toEqual([
+      101,
+    ]);
+    expect(getEmployeesBelowAttendance(null, records)).toEqual([]);
   });
 });

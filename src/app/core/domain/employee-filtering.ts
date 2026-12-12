@@ -1,7 +1,7 @@
 import { Employee, EmployeeStatus } from '../models/employee.model';
 import { Performance } from '../models/performance.model';
 
-import { getEmployeeScore } from './employee-calculations';
+import { getLatestValidScore } from './performance-calculations';
 
 export type EmployeeScoreRange = 'below-60' | '60-79' | '80-plus';
 
@@ -42,7 +42,7 @@ export function filterEmployees(
       return true;
     }
 
-    const score = getEmployeeScore(employee.id, records);
+    const score = getLatestValidScore(employee.id, records);
 
     if (score === undefined) {
       return false;
