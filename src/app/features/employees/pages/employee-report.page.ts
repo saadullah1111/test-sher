@@ -19,6 +19,7 @@ import {
   getMonthOverMonthChange,
   MonthOverMonthChange,
 } from '../../../core/domain/performance-calculations';
+import { getTaskTotals, TaskTotals } from '../../../core/domain/task-calculations';
 import { getErrorDetail } from '../../../core/http/api-error';
 import { Attendance } from '../../../core/models/attendance.model';
 import { Employee } from '../../../core/models/employee.model';
@@ -45,7 +46,9 @@ type ReportState =
     };
 
 type TasksState =
-  { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; tasks: Task[] };
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'ready'; tasks: Task[]; totals: TaskTotals };
 
 @Component({
   selector: 'app-employee-report-page',
@@ -106,7 +109,7 @@ export class EmployeeReportPageComponent implements OnInit {
       .pipe(
         switchMap((employeeId) =>
           employeeId === undefined
-            ? of<TasksState>({ status: 'ready', tasks: [] })
+            ? of<TasksState>({ status: 'ready', tasks: [], totals: getTaskTotals([]) })
             : this.tasksRetry.pipe(
                 startWith(undefined),
                 switchMap(() => this.loadTasks(employeeId)),
@@ -147,7 +150,7 @@ export class EmployeeReportPageComponent implements OnInit {
 
   private loadTasks(employeeId: number): Observable<TasksState> {
     return this.employeeReportFacade.getTasks(employeeId).pipe(
-      map((tasks): TasksState => ({ status: 'ready', tasks })),
+      map((tasks): TasksState => ({ status: 'ready', tasks, totals: getTaskTotals(tasks) })),
       catchError((error: unknown) =>
         of<TasksState>({
           status: 'error',

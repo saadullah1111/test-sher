@@ -115,6 +115,9 @@ describe('EmployeeReportPageComponent', () => {
     expect(text).toContain('Ali Raza');
     expect(text).toContain('91');
     expect(text).toContain('Implement dashboard filters');
+    expect(text).toContain('Listed tasks:');
+    expect(text).toContain('1 completed');
+    expect(text).toContain('0 pending');
   });
 
   it('keeps task errors separate and retries tasks without reloading the report', () => {
