@@ -22,6 +22,7 @@ import {
 import { getTaskTotals, TaskTotals } from '../../../core/domain/task-calculations';
 import { getErrorDetail } from '../../../core/http/api-error';
 import { Attendance } from '../../../core/models/attendance.model';
+import { Department } from '../../../core/models/department.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
 import { Task } from '../../../core/models/task.model';
@@ -73,6 +74,7 @@ export class EmployeeReportPageComponent implements OnInit {
 
   reportState: ReportState = { status: 'loading' };
   tasksState: TasksState = { status: 'loading' };
+  departments: Department[] = [];
 
   protected getTaskStatusSeverity(status: Task['status']): 'success' | 'info' | 'warn' {
     if (status === 'Completed') {
@@ -83,6 +85,14 @@ export class EmployeeReportPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.employeeReportFacade
+      .getDepartments()
+      .pipe(
+        catchError(() => of<Department[]>([])),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((departments) => (this.departments = departments));
+
     const employeeId$ = this.route.paramMap.pipe(
       map((params) => this.parseEmployeeId(params.get('id'))),
       distinctUntilChanged(),

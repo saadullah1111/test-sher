@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { AttendanceApiService } from '../../../core/data-access/attendance-api.service';
+import { DepartmentApiService } from '../../../core/data-access/department-api.service';
 import { EmployeeApiService } from '../../../core/data-access/employee-api.service';
 import { PerformanceApiService } from '../../../core/data-access/performance-api.service';
 import { TaskApiService } from '../../../core/data-access/task-api.service';
@@ -61,8 +62,14 @@ describe('EmployeeReportFacade', () => {
   let performanceApi: jasmine.SpyObj<PerformanceApiService>;
   let attendanceApi: jasmine.SpyObj<AttendanceApiService>;
   let taskApi: jasmine.SpyObj<TaskApiService>;
+  let departmentApi: jasmine.SpyObj<DepartmentApiService>;
 
   beforeEach(() => {
+    departmentApi = jasmine.createSpyObj<DepartmentApiService>('DepartmentApiService', [
+      'getDepartments',
+    ]);
+    departmentApi.getDepartments.and.returnValue(of([{ id: 1, name: 'IT', head: 'Head' }]));
+
     employeeApi = jasmine.createSpyObj<EmployeeApiService>('EmployeeApiService', [
       'getEmployeeById',
     ]);
@@ -86,6 +93,7 @@ describe('EmployeeReportFacade', () => {
         { provide: PerformanceApiService, useValue: performanceApi },
         { provide: AttendanceApiService, useValue: attendanceApi },
         { provide: TaskApiService, useValue: taskApi },
+        { provide: DepartmentApiService, useValue: departmentApi },
       ],
     });
 
@@ -103,6 +111,7 @@ describe('EmployeeReportFacade', () => {
     expect(performanceApi.getForEmployee).toHaveBeenCalledOnceWith(101);
     expect(attendanceApi.getForEmployee).toHaveBeenCalledOnceWith(101);
     expect(taskApi.getForEmployee).not.toHaveBeenCalled();
+    expect(departmentApi.getDepartments).not.toHaveBeenCalled();
     expect(result).toEqual({ employee, performances, attendance });
   });
 

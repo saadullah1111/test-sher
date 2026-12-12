@@ -90,7 +90,9 @@ describe('EmployeeReportPageComponent', () => {
     facade = jasmine.createSpyObj<EmployeeReportFacade>('EmployeeReportFacade', [
       'getRequiredData',
       'getTasks',
+      'getDepartments',
     ]);
+    facade.getDepartments.and.returnValue(of([{ id: 1, name: 'IT', head: 'Head' }]));
 
     await TestBed.configureTestingModule({
       imports: [EmployeeReportPageComponent],
@@ -118,6 +120,25 @@ describe('EmployeeReportPageComponent', () => {
     expect(text).toContain('Listed tasks:');
     expect(text).toContain('1 completed');
     expect(text).toContain('0 pending');
+  });
+
+  it('shows the department name, and falls back to the ID when departments fail to load', () => {
+    facade.getRequiredData.and.returnValue(of(report));
+    facade.getTasks.and.returnValue(of([]));
+
+    const named = TestBed.createComponent(EmployeeReportPageComponent);
+    named.detectChanges();
+    expect((named.nativeElement as HTMLElement).textContent).toContain('IT');
+
+    facade.getDepartments.and.returnValue(throwError(() => new Error('Departments unavailable')));
+
+    const fallback = TestBed.createComponent(EmployeeReportPageComponent);
+    fallback.detectChanges();
+    const text = (fallback.nativeElement as HTMLElement).textContent ?? '';
+
+    expect(text).toContain('Ali Raza');
+    expect(text).toContain('ID 1');
+    expect(facade.getRequiredData).toHaveBeenCalledTimes(2);
   });
 
   it('keeps task errors separate and retries tasks without reloading the report', () => {
