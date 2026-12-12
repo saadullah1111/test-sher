@@ -14,7 +14,7 @@ import Chart from 'chart.js/auto';
 import { getLatestAttendance } from '../../../../core/domain/attendance-calculations';
 import { getLatestPerformance } from '../../../../core/domain/performance-calculations';
 import { getPerformanceChartData } from '../../../../core/domain/performance-chart-data';
-import { EmployeeComparisonData } from '../../comparison.models';
+import { EmployeeComparisonData } from '../../models/comparison.model';
 
 interface ComparisonMetric {
   label: string;

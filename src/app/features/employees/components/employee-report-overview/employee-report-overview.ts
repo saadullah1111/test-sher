@@ -6,7 +6,7 @@ import { MonthOverMonthChange } from '../../../../core/domain/performance-calcul
 import { Attendance } from '../../../../core/models/attendance.model';
 import { Employee } from '../../../../core/models/employee.model';
 import { Performance } from '../../../../core/models/performance.model';
-import { getEmployeeStatusSeverity } from '../../employee-status';
+import { getEmployeeStatusSeverity } from '../../domain/employee-status';
 
 @Component({
   selector: 'app-employee-report-overview',

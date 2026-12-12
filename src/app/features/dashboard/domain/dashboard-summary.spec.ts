@@ -1,6 +1,6 @@
-import { Department } from '../../core/models/department.model';
-import { Employee } from '../../core/models/employee.model';
-import { Performance } from '../../core/models/performance.model';
+import { Department } from '../../../core/models/department.model';
+import { Employee } from '../../../core/models/employee.model';
+import { Performance } from '../../../core/models/performance.model';
 import { buildDashboardSummary } from './dashboard-summary';
 
 function createEmployee(id: number, departmentId: number, status: Employee['status']): Employee {

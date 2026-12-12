@@ -9,7 +9,7 @@ import { DashboardDepartmentsComponent } from '../components/dashboard-departmen
 import { DashboardMetricsComponent } from '../components/dashboard-metrics/dashboard-metrics';
 import { DashboardTopPerformersComponent } from '../components/dashboard-top-performers/dashboard-top-performers';
 import { DashboardFacade } from '../data-access/dashboard.facade';
-import { DashboardSummary } from '../dashboard-summary';
+import { DashboardSummary } from '../domain/dashboard-summary';
 
 @Component({
   selector: 'app-dashboard-page',

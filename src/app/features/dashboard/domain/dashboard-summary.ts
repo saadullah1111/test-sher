@@ -1,13 +1,13 @@
-import { getEmployeeCountsByDepartment } from '../../core/domain/employee-calculations';
+import { getEmployeeCountsByDepartment } from '../../../core/domain/employee-calculations';
 import {
   getAverageLatestScore,
   getLatestValidScore,
   getTopPerformers,
-} from '../../core/domain/performance-calculations';
-import { Department } from '../../core/models/department.model';
-import { Employee } from '../../core/models/employee.model';
-import { Performance } from '../../core/models/performance.model';
-import { DashboardDepartmentSummary, DashboardTopPerformer } from './dashboard.models';
+} from '../../../core/domain/performance-calculations';
+import { Department } from '../../../core/models/department.model';
+import { Employee } from '../../../core/models/employee.model';
+import { Performance } from '../../../core/models/performance.model';
+import { DashboardDepartmentSummary, DashboardTopPerformer } from '../models/dashboard.model';
 
 export interface DashboardSummary {
   totalEmployees: number;

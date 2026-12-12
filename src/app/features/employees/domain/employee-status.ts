@@ -1,4 +1,4 @@
-import { EmployeeStatus } from '../../core/models/employee.model';
+import { EmployeeStatus } from '../../../core/models/employee.model';
 
 export function getEmployeeStatusSeverity(
   status: EmployeeStatus,

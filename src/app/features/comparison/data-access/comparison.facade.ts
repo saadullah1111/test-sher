@@ -5,7 +5,7 @@ import { AttendanceApiService } from '../../../core/data-access/attendance-api.s
 import { EmployeeApiService } from '../../../core/data-access/employee-api.service';
 import { PerformanceApiService } from '../../../core/data-access/performance-api.service';
 import { Employee } from '../../../core/models/employee.model';
-import { EmployeeComparisonData } from '../comparison.models';
+import { EmployeeComparisonData } from '../models/comparison.model';
 
 export interface EmployeeComparisonResult {
   first: EmployeeComparisonData;

@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 
-import { getEmployeeStatusSeverity } from '../../employee-status';
+import { getEmployeeStatusSeverity } from '../../domain/employee-status';
 import { EmployeeListRow } from '../../models/employee-list-row.model';
 
 @Component({

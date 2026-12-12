@@ -4,7 +4,7 @@ import { forkJoin, map, Observable } from 'rxjs';
 import { DepartmentApiService } from '../../../core/data-access/department-api.service';
 import { EmployeeApiService } from '../../../core/data-access/employee-api.service';
 import { PerformanceApiService } from '../../../core/data-access/performance-api.service';
-import { buildDashboardSummary, DashboardSummary } from '../dashboard-summary';
+import { buildDashboardSummary, DashboardSummary } from '../domain/dashboard-summary';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardFacade {

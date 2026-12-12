@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { ProgressBarModule } from 'primeng/progressbar';
 
-import { DashboardDepartmentSummary } from '../../dashboard.models';
+import { DashboardDepartmentSummary } from '../../models/dashboard.model';
 
 @Component({
   selector: 'app-dashboard-departments',

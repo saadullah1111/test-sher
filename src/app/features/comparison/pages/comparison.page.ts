@@ -10,7 +10,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
 import { ErrorStateComponent } from '../../../shared/components/error-state/error-state';
 import { LoadingStateComponent } from '../../../shared/components/loading-state/loading-state';
 import { EmployeeComparisonResultsComponent } from '../components/employee-comparison-results/employee-comparison-results';
-import { EmployeeComparisonData } from '../comparison.models';
+import { EmployeeComparisonData } from '../models/comparison.model';
 import { ComparisonFacade } from '../data-access/comparison.facade';
 
 interface EmployeeOption {
