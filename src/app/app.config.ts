@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -10,6 +10,7 @@ import { providePrimeNG } from 'primeng/config';
 
 import { API_BASE_URL } from './core/config/api.config';
 import { AppTheme } from './core/config/app-theme';
+import { apiErrorInterceptor } from './core/http/api-error.interceptor';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -18,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAnimationsAsync(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([apiErrorInterceptor])),
     { provide: API_BASE_URL, useValue: 'http://localhost:3000' },
     providePrimeNG({
       theme: {

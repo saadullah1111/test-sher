@@ -30,10 +30,7 @@ export function getLatestPerformance(
   return latest;
 }
 
-/**
- * Score of the employee's latest month, or undefined when there is no record or the latest
- * score is invalid. It never falls back to an older month, so a bad latest value is not hidden.
- */
+// If the latest month's score is invalid we return undefined, not an older month's score.
 export function getLatestValidScore(
   employeeId: number,
   records: readonly Performance[] | null | undefined,

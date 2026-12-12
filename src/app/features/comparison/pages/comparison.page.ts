@@ -1,10 +1,10 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { SelectModule } from 'primeng/select';
 
+import { getErrorDetail } from '../../../core/http/api-error';
 import { Employee } from '../../../core/models/employee.model';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state';
 import { ErrorStateComponent } from '../../../shared/components/error-state/error-state';
@@ -73,7 +73,7 @@ export class ComparisonPageComponent implements OnInit {
           this.loadingEmployees = false;
         },
         error: (error: unknown) => {
-          this.employeeError = this.getErrorMessage('Employees', error);
+          this.employeeError = `Employees could not be loaded: ${getErrorDetail(error)}`;
           this.loadingEmployees = false;
         },
       });
@@ -139,17 +139,9 @@ export class ComparisonPageComponent implements OnInit {
           this.loadingComparison = false;
         },
         error: (error: unknown) => {
-          this.comparisonError = this.getErrorMessage('Comparison data', error);
+          this.comparisonError = `Comparison data could not be loaded: ${getErrorDetail(error)}`;
           this.loadingComparison = false;
         },
       });
-  }
-
-  private getErrorMessage(resource: string, error: unknown): string {
-    if (error instanceof HttpErrorResponse || error instanceof Error) {
-      return `${resource} could not be loaded: ${error.message}`;
-    }
-
-    return `${resource} could not be loaded because of an unexpected error.`;
   }
 }

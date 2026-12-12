@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { forkJoin } from 'rxjs';
 
@@ -11,6 +10,7 @@ import {
   getLatestPerformance,
   getTopPerformers,
 } from '../../../core/domain/performance-calculations';
+import { getErrorDetail } from '../../../core/http/api-error';
 import { Department } from '../../../core/models/department.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
@@ -105,7 +105,7 @@ export class DashboardPageComponent implements OnInit {
         this.loading = false;
       },
       error: (error: unknown) => {
-        this.errorMessage = this.getErrorMessage(error);
+        this.errorMessage = `Dashboard data could not be loaded: ${getErrorDetail(error)}`;
         this.loading = false;
       },
     });
@@ -117,15 +117,4 @@ export class DashboardPageComponent implements OnInit {
     return getLatestPerformance(employeeRecords);
   }
 
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      return `Dashboard data could not be loaded: ${error.message}`;
-    }
-
-    if (error instanceof Error) {
-      return `Dashboard data could not be loaded: ${error.message}`;
-    }
-
-    return 'Dashboard data could not be loaded because of an unexpected error.';
-  }
 }

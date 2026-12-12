@@ -1,5 +1,4 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription } from 'rxjs';
@@ -7,6 +6,7 @@ import { ConfirmationService } from 'primeng/api';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 
 import { DocumentApiService } from '../../../../core/data-access/document-api.service';
+import { getErrorDetail } from '../../../../core/http/api-error';
 import { EmployeeDocument, NewEmployeeDocument } from '../../../../core/models/document.model';
 import { LoadingStateComponent } from '../../../../shared/components/loading-state/loading-state';
 import { getDocumentFileError } from '../../domain/document-file-validation';
@@ -100,7 +100,7 @@ export class EmployeeDocumentsComponent implements OnChanges {
         },
         error: (error: unknown) => {
           this.uploading = false;
-          this.showFeedback(this.getErrorMessage(error), true);
+          this.showFeedback(`Document could not be uploaded: ${getErrorDetail(error)}`, true);
         },
       });
   }
@@ -122,7 +122,7 @@ export class EmployeeDocumentsComponent implements OnChanges {
         },
         error: (error: unknown) => {
           this.deletingDocumentId = null;
-          this.showFeedback(this.getErrorMessage(error), true);
+          this.showFeedback(`Document could not be deleted: ${getErrorDetail(error)}`, true);
         },
       });
   }
@@ -160,7 +160,7 @@ export class EmployeeDocumentsComponent implements OnChanges {
           this.loading = false;
         },
         error: (error: unknown) => {
-          this.errorMessage = this.getErrorMessage(error);
+          this.errorMessage = `Documents could not be loaded: ${getErrorDetail(error)}`;
           this.loading = false;
         },
       });
@@ -169,13 +169,5 @@ export class EmployeeDocumentsComponent implements OnChanges {
   private showFeedback(message: string, isError: boolean): void {
     this.feedbackMessage = message;
     this.feedbackIsError = isError;
-  }
-
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof HttpErrorResponse || error instanceof Error) {
-      return `Documents could not be updated: ${error.message}`;
-    }
-
-    return 'Documents could not be updated because of an unexpected error.';
   }
 }

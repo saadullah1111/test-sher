@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -11,6 +10,7 @@ import {
   getMonthOverMonthChange,
   MonthOverMonthChange,
 } from '../../../core/domain/performance-calculations';
+import { getErrorDetail } from '../../../core/http/api-error';
 import { Attendance } from '../../../core/models/attendance.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
@@ -127,7 +127,7 @@ export class EmployeeReportPageComponent implements OnInit {
           this.loading = false;
         },
         error: (error: unknown) => {
-          this.errorMessage = this.getErrorMessage('Employee report', error);
+          this.errorMessage = `Employee report could not be loaded: ${getErrorDetail(error)}`;
           this.loading = false;
         },
       });
@@ -148,7 +148,7 @@ export class EmployeeReportPageComponent implements OnInit {
           this.tasksLoading = false;
         },
         error: (error: unknown) => {
-          this.tasksErrorMessage = this.getErrorMessage('Employee tasks', error);
+          this.tasksErrorMessage = `Employee tasks could not be loaded: ${getErrorDetail(error)}`;
           this.tasksLoading = false;
         },
       });
@@ -175,17 +175,5 @@ export class EmployeeReportPageComponent implements OnInit {
 
     const employeeId = Number(rawId);
     return Number.isSafeInteger(employeeId) && employeeId > 0 ? employeeId : undefined;
-  }
-
-  private getErrorMessage(resource: string, error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      return `${resource} could not be loaded: ${error.message}`;
-    }
-
-    if (error instanceof Error) {
-      return `${resource} could not be loaded: ${error.message}`;
-    }
-
-    return `${resource} could not be loaded because of an unexpected error.`;
   }
 }

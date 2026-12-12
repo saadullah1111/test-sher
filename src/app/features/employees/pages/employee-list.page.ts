@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -9,6 +8,7 @@ import {
   filterEmployees,
 } from '../../../core/domain/employee-filtering';
 import { getLatestValidScore } from '../../../core/domain/performance-calculations';
+import { getErrorDetail } from '../../../core/http/api-error';
 import { Department } from '../../../core/models/department.model';
 import { Employee } from '../../../core/models/employee.model';
 import { Performance } from '../../../core/models/performance.model';
@@ -88,7 +88,7 @@ export class EmployeeListPageComponent implements OnInit {
           this.loading = false;
         },
         error: (error: unknown) => {
-          this.errorMessage = this.getErrorMessage(error);
+          this.errorMessage = `Employee data could not be loaded: ${getErrorDetail(error)}`;
           this.loading = false;
         },
       });
@@ -106,15 +106,4 @@ export class EmployeeListPageComponent implements OnInit {
     this.updateRows();
   }
 
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      return `Employee data could not be loaded: ${error.message}`;
-    }
-
-    if (error instanceof Error) {
-      return `Employee data could not be loaded: ${error.message}`;
-    }
-
-    return 'Employee data could not be loaded because of an unexpected error.';
-  }
 }
