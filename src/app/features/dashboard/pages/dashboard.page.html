@@ -2,20 +2,20 @@
   <app-loading-state message="Loading dashboard data..." />
 } @else if (errorMessage) {
   <app-error-state [message]="errorMessage" (retry)="loadDashboard()" />
-} @else if (!employees.length) {
+} @else if (summary && summary.totalEmployees > 0) {
+  <div class="flex flex-col gap-6">
+    <app-dashboard-metrics
+      [totalEmployees]="summary.totalEmployees"
+      [activeEmployees]="summary.activeEmployees"
+      [averageScore]="summary.averageScore"
+    />
+
+    <app-dashboard-top-performers [performers]="summary.topPerformers" />
+    <app-dashboard-departments [departments]="summary.departments" />
+  </div>
+} @else {
   <app-empty-state
     title="No employees yet"
     message="Employee summary metrics will appear here once employees are added."
   />
-} @else {
-  <div class="flex flex-col gap-6">
-    <app-dashboard-metrics
-      [totalEmployees]="employees.length"
-      [activeEmployees]="activeEmployeeCount"
-      [averageScore]="averageScore"
-    />
-
-    <app-dashboard-top-performers [performers]="topPerformers" />
-    <app-dashboard-departments [departments]="departmentSummaries" />
-  </div>
 }

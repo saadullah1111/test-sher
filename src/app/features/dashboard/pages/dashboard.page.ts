@@ -1,26 +1,15 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { DepartmentApiService } from '../../../core/data-access/department-api.service';
-import { EmployeeApiService } from '../../../core/data-access/employee-api.service';
-import { PerformanceApiService } from '../../../core/data-access/performance-api.service';
-import { getEmployeeCountsByDepartment } from '../../../core/domain/employee-calculations';
-import {
-  getAverageLatestScore,
-  getLatestPerformance,
-  getTopPerformers,
-} from '../../../core/domain/performance-calculations';
 import { getErrorDetail } from '../../../core/http/api-error';
-import { Department } from '../../../core/models/department.model';
-import { Employee } from '../../../core/models/employee.model';
-import { Performance } from '../../../core/models/performance.model';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state';
 import { ErrorStateComponent } from '../../../shared/components/error-state/error-state';
 import { LoadingStateComponent } from '../../../shared/components/loading-state/loading-state';
 import { DashboardDepartmentsComponent } from '../components/dashboard-departments/dashboard-departments';
 import { DashboardMetricsComponent } from '../components/dashboard-metrics/dashboard-metrics';
 import { DashboardTopPerformersComponent } from '../components/dashboard-top-performers/dashboard-top-performers';
-import { DashboardDepartmentSummary, DashboardTopPerformer } from '../dashboard.models';
+import { DashboardFacade } from '../data-access/dashboard.facade';
+import { DashboardSummary } from '../dashboard-summary';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -35,55 +24,12 @@ import { DashboardDepartmentSummary, DashboardTopPerformer } from '../dashboard.
   templateUrl: './dashboard.page.html',
 })
 export class DashboardPageComponent implements OnInit {
-  private readonly employeeApi = inject(EmployeeApiService);
-  private readonly performanceApi = inject(PerformanceApiService);
-  private readonly departmentApi = inject(DepartmentApiService);
+  private readonly dashboardFacade = inject(DashboardFacade);
+  private readonly destroyRef = inject(DestroyRef);
 
-  employees: Employee[] = [];
-  performances: Performance[] = [];
-  departments: Department[] = [];
+  summary: DashboardSummary | null = null;
   loading = true;
   errorMessage = '';
-
-  get activeEmployeeCount(): number {
-    return this.employees.filter((employee) => employee.status === 'Active').length;
-  }
-
-  get averageScore(): number | undefined {
-    return getAverageLatestScore(this.employees, this.performances);
-  }
-
-  get topPerformers(): DashboardTopPerformer[] {
-    return getTopPerformers(this.employees, this.performances).flatMap((employee) => {
-      const latest = this.findLatestPerformanceForEmployee(employee.id);
-
-      return latest
-        ? [
-            {
-              employeeId: employee.id,
-              name: employee.name,
-              designation: employee.designation,
-              score: latest.score,
-            },
-          ]
-        : [];
-    });
-  }
-
-  get departmentSummaries(): DashboardDepartmentSummary[] {
-    const employeeCounts = getEmployeeCountsByDepartment(this.employees);
-
-    return this.departments.map((department) => {
-      const employeeCount = employeeCounts[department.id] ?? 0;
-
-      return {
-        id: department.id,
-        name: department.name,
-        employeeCount,
-        percentage: this.employees.length ? (employeeCount / this.employees.length) * 100 : 0,
-      };
-    });
-  }
 
   ngOnInit(): void {
     this.loadDashboard();
@@ -93,28 +39,18 @@ export class DashboardPageComponent implements OnInit {
     this.loading = true;
     this.errorMessage = '';
 
-    forkJoin({
-      employees: this.employeeApi.getEmployees(),
-      performances: this.performanceApi.getAllPerformance(),
-      departments: this.departmentApi.getDepartments(),
-    }).subscribe({
-      next: ({ employees, performances, departments }) => {
-        this.employees = employees;
-        this.performances = performances;
-        this.departments = departments;
-        this.loading = false;
-      },
-      error: (error: unknown) => {
-        this.errorMessage = `Dashboard data could not be loaded: ${getErrorDetail(error)}`;
-        this.loading = false;
-      },
-    });
+    this.dashboardFacade
+      .getDashboard()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (summary) => {
+          this.summary = summary;
+          this.loading = false;
+        },
+        error: (error: unknown) => {
+          this.errorMessage = `Dashboard data could not be loaded: ${getErrorDetail(error)}`;
+          this.loading = false;
+        },
+      });
   }
-
-  private findLatestPerformanceForEmployee(employeeId: number): Performance | undefined {
-    const employeeRecords = this.performances.filter((record) => record.employeeId === employeeId);
-
-    return getLatestPerformance(employeeRecords);
-  }
-
 }
