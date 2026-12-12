@@ -1,7 +1,16 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Subscription, distinctUntilChanged, map } from 'rxjs';
+import {
+  Observable,
+  Subject,
+  catchError,
+  distinctUntilChanged,
+  map,
+  of,
+  startWith,
+  switchMap,
+} from 'rxjs';
 import { TagModule } from 'primeng/tag';
 
 import { getLatestAttendance } from '../../../core/domain/attendance-calculations';
@@ -23,6 +32,21 @@ import { EmployeePerformanceChartComponent } from '../components/employee-perfor
 import { EmployeeReportOverviewComponent } from '../components/employee-report-overview/employee-report-overview';
 import { EmployeeReportFacade } from '../data-access/employee-report.facade';
 
+type ReportState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | {
+      status: 'ready';
+      employee: Employee;
+      performances: Performance[];
+      latestPerformance: Performance | undefined;
+      latestAttendance: Attendance | undefined;
+      scoreChange: MonthOverMonthChange | undefined;
+    };
+
+type TasksState =
+  { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; tasks: Task[] };
+
 @Component({
   selector: 'app-employee-report-page',
   imports: [
@@ -41,20 +65,11 @@ export class EmployeeReportPageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly employeeReportFacade = inject(EmployeeReportFacade);
   private readonly route = inject(ActivatedRoute);
-  private reportSubscription: Subscription | undefined;
-  private tasksSubscription: Subscription | undefined;
-  private currentEmployeeId: number | undefined;
+  private readonly reportRetry = new Subject<void>();
+  private readonly tasksRetry = new Subject<void>();
 
-  employee: Employee | null = null;
-  performances: Performance[] = [];
-  latestPerformance: Performance | undefined;
-  latestAttendance: Attendance | undefined;
-  scoreChange: MonthOverMonthChange | undefined = undefined;
-  tasks: Task[] = [];
-  loading = true;
-  tasksLoading = true;
-  errorMessage = '';
-  tasksErrorMessage = '';
+  reportState: ReportState = { status: 'loading' };
+  tasksState: TasksState = { status: 'loading' };
 
   protected getTaskStatusSeverity(status: Task['status']): 'success' | 'info' | 'warn' {
     if (status === 'Completed') {
@@ -65,107 +80,82 @@ export class EmployeeReportPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.paramMap
+    const employeeId$ = this.route.paramMap.pipe(
+      map((params) => this.parseEmployeeId(params.get('id'))),
+      distinctUntilChanged(),
+    );
+
+    employeeId$
       .pipe(
-        map((params) => params.get('id')),
-        distinctUntilChanged(),
+        switchMap((employeeId) =>
+          employeeId === undefined
+            ? of<ReportState>({
+                status: 'error',
+                message: 'The employee ID in this URL is invalid.',
+              })
+            : this.reportRetry.pipe(
+                startWith(undefined),
+                switchMap(() => this.loadReport(employeeId)),
+              ),
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((rawId) => this.loadEmployee(rawId));
+      .subscribe((state) => (this.reportState = state));
+
+    employeeId$
+      .pipe(
+        switchMap((employeeId) =>
+          employeeId === undefined
+            ? of<TasksState>({ status: 'ready', tasks: [] })
+            : this.tasksRetry.pipe(
+                startWith(undefined),
+                switchMap(() => this.loadTasks(employeeId)),
+              ),
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((state) => (this.tasksState = state));
   }
 
   retryReport(): void {
-    if (this.currentEmployeeId !== undefined) {
-      this.loadRequiredData(this.currentEmployeeId);
-    }
+    this.reportRetry.next();
   }
 
   retryTasks(): void {
-    if (this.currentEmployeeId !== undefined) {
-      this.loadTasks(this.currentEmployeeId);
-    }
+    this.tasksRetry.next();
   }
 
-  private loadEmployee(rawId: string | null): void {
-    this.reportSubscription?.unsubscribe();
-    this.tasksSubscription?.unsubscribe();
-    this.resetState();
-
-    this.currentEmployeeId = this.parseEmployeeId(rawId);
-
-    if (this.currentEmployeeId === undefined) {
-      this.errorMessage = 'The employee ID in this URL is invalid.';
-      this.loading = false;
-      this.tasksLoading = false;
-      return;
-    }
-
-    this.loadRequiredData(this.currentEmployeeId);
-    this.loadTasks(this.currentEmployeeId);
+  private loadReport(employeeId: number): Observable<ReportState> {
+    return this.employeeReportFacade.getRequiredData(employeeId).pipe(
+      map(({ employee, performances, attendance }): ReportState => ({
+        status: 'ready',
+        employee,
+        performances,
+        latestPerformance: getLatestPerformance(performances),
+        latestAttendance: getLatestAttendance(attendance),
+        scoreChange: getMonthOverMonthChange(performances),
+      })),
+      catchError((error: unknown) =>
+        of<ReportState>({
+          status: 'error',
+          message: `Employee report could not be loaded: ${getErrorDetail(error)}`,
+        }),
+      ),
+      startWith<ReportState>({ status: 'loading' }),
+    );
   }
 
-  private loadRequiredData(employeeId: number): void {
-    this.reportSubscription?.unsubscribe();
-    this.loading = true;
-    this.errorMessage = '';
-    this.employee = null;
-    this.performances = [];
-    this.latestPerformance = undefined;
-    this.latestAttendance = undefined;
-    this.scoreChange = undefined;
-
-    this.reportSubscription = this.employeeReportFacade
-      .getRequiredData(employeeId)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: ({ employee, performances, attendance }) => {
-          this.employee = employee;
-          this.performances = performances;
-          this.latestPerformance = getLatestPerformance(performances);
-          this.latestAttendance = getLatestAttendance(attendance);
-          this.scoreChange = getMonthOverMonthChange(performances);
-          this.loading = false;
-        },
-        error: (error: unknown) => {
-          this.errorMessage = `Employee report could not be loaded: ${getErrorDetail(error)}`;
-          this.loading = false;
-        },
-      });
-  }
-
-  private loadTasks(employeeId: number): void {
-    this.tasksSubscription?.unsubscribe();
-    this.tasksLoading = true;
-    this.tasksErrorMessage = '';
-    this.tasks = [];
-
-    this.tasksSubscription = this.employeeReportFacade
-      .getTasks(employeeId)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (tasks) => {
-          this.tasks = tasks;
-          this.tasksLoading = false;
-        },
-        error: (error: unknown) => {
-          this.tasksErrorMessage = `Employee tasks could not be loaded: ${getErrorDetail(error)}`;
-          this.tasksLoading = false;
-        },
-      });
-  }
-
-  private resetState(): void {
-    this.currentEmployeeId = undefined;
-    this.employee = null;
-    this.performances = [];
-    this.latestPerformance = undefined;
-    this.latestAttendance = undefined;
-    this.scoreChange = undefined;
-    this.tasks = [];
-    this.loading = true;
-    this.tasksLoading = true;
-    this.errorMessage = '';
-    this.tasksErrorMessage = '';
+  private loadTasks(employeeId: number): Observable<TasksState> {
+    return this.employeeReportFacade.getTasks(employeeId).pipe(
+      map((tasks): TasksState => ({ status: 'ready', tasks })),
+      catchError((error: unknown) =>
+        of<TasksState>({
+          status: 'error',
+          message: `Employee tasks could not be loaded: ${getErrorDetail(error)}`,
+        }),
+      ),
+      startWith<TasksState>({ status: 'loading' }),
+    );
   }
 
   private parseEmployeeId(rawId: string | null): number | undefined {

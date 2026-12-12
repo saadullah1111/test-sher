@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
+import { Observable, Subject, catchError, map, of, startWith, switchMap } from 'rxjs';
 import { SelectModule } from 'primeng/select';
 
 import { getErrorDetail } from '../../../core/http/api-error';
@@ -18,6 +18,12 @@ interface EmployeeOption {
   value: number;
 }
 
+type ComparisonState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'ready'; first: EmployeeComparisonData; second: EmployeeComparisonData };
+
 @Component({
   selector: 'app-comparison-page',
   imports: [
@@ -33,19 +39,15 @@ interface EmployeeOption {
 export class ComparisonPageComponent implements OnInit {
   private readonly comparisonFacade = inject(ComparisonFacade);
   private readonly destroyRef = inject(DestroyRef);
-  private employeeRequest: Subscription | undefined;
-  private comparisonRequest: Subscription | undefined;
+  private readonly comparisonRequest = new Subject<void>();
 
   employees: Employee[] = [];
   employeeOptions: EmployeeOption[] = [];
+  comparisonState: ComparisonState = { status: 'idle' };
   firstEmployeeId: number | null = null;
   secondEmployeeId: number | null = null;
-  firstComparison: EmployeeComparisonData | null = null;
-  secondComparison: EmployeeComparisonData | null = null;
   loadingEmployees = true;
-  loadingComparison = false;
   employeeError = '';
-  comparisonError = '';
 
   get secondEmployeeOptions(): EmployeeOption[] {
     return this.employeeOptions.filter((option) => option.value !== this.firstEmployeeId);
@@ -53,14 +55,39 @@ export class ComparisonPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadEmployees();
+
+    this.comparisonRequest
+      .pipe(
+        switchMap(() => this.loadComparison()),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((state) => (this.comparisonState = state));
+  }
+
+  retryComparison(): void {
+    this.comparisonRequest.next();
+  }
+
+  onFirstEmployeeChange(employeeId: number | null): void {
+    this.firstEmployeeId = employeeId;
+
+    if (employeeId !== null && employeeId === this.secondEmployeeId) {
+      this.secondEmployeeId = null;
+    }
+
+    this.comparisonRequest.next();
+  }
+
+  onSecondEmployeeChange(employeeId: number | null): void {
+    this.secondEmployeeId = employeeId;
+    this.comparisonRequest.next();
   }
 
   loadEmployees(): void {
-    this.employeeRequest?.unsubscribe();
     this.loadingEmployees = true;
     this.employeeError = '';
 
-    this.employeeRequest = this.comparisonFacade
+    this.comparisonFacade
       .getEmployees()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -79,69 +106,31 @@ export class ComparisonPageComponent implements OnInit {
       });
   }
 
-  onFirstEmployeeChange(employeeId: number | null): void {
-    this.firstEmployeeId = employeeId;
-
-    if (employeeId !== null && employeeId === this.secondEmployeeId) {
-      this.secondEmployeeId = null;
-    }
-
-    this.loadComparison();
-  }
-
-  onSecondEmployeeChange(employeeId: number | null): void {
-    this.secondEmployeeId = employeeId;
-    this.loadComparison();
-  }
-
-  retryComparison(): void {
-    this.loadComparison();
-  }
-
-  private loadComparison(): void {
-    this.comparisonRequest?.unsubscribe();
-    this.firstComparison = null;
-    this.secondComparison = null;
-    this.comparisonError = '';
-
+  private loadComparison(): Observable<ComparisonState> {
     if (this.firstEmployeeId === null || this.secondEmployeeId === null) {
-      this.loadingComparison = false;
-      return;
+      return of({ status: 'idle' });
     }
 
     if (this.firstEmployeeId === this.secondEmployeeId) {
-      this.comparisonError = 'Choose two different employees to compare.';
-      this.loadingComparison = false;
-      return;
+      return of({ status: 'error', message: 'Choose two different employees to compare.' });
     }
 
-    const firstEmployee = this.employees.find(
-      (employee) => employee.id === this.firstEmployeeId,
-    );
-    const secondEmployee = this.employees.find(
-      (employee) => employee.id === this.secondEmployeeId,
-    );
+    const firstEmployee = this.employees.find((employee) => employee.id === this.firstEmployeeId);
+    const secondEmployee = this.employees.find((employee) => employee.id === this.secondEmployeeId);
 
     if (!firstEmployee || !secondEmployee) {
-      this.comparisonError = 'The selected employee could not be found.';
-      this.loadingComparison = false;
-      return;
+      return of({ status: 'error', message: 'The selected employee could not be found.' });
     }
 
-    this.loadingComparison = true;
-    this.comparisonRequest = this.comparisonFacade
-      .getComparisonData(firstEmployee, secondEmployee)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: ({ first, second }) => {
-          this.firstComparison = first;
-          this.secondComparison = second;
-          this.loadingComparison = false;
-        },
-        error: (error: unknown) => {
-          this.comparisonError = `Comparison data could not be loaded: ${getErrorDetail(error)}`;
-          this.loadingComparison = false;
-        },
-      });
+    return this.comparisonFacade.getComparisonData(firstEmployee, secondEmployee).pipe(
+      map(({ first, second }): ComparisonState => ({ status: 'ready', first, second })),
+      catchError((error: unknown) =>
+        of<ComparisonState>({
+          status: 'error',
+          message: `Comparison data could not be loaded: ${getErrorDetail(error)}`,
+        }),
+      ),
+      startWith<ComparisonState>({ status: 'loading' }),
+    );
   }
 }

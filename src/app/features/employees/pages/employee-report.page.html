@@ -7,16 +7,19 @@
     Back to employees
   </a>
 
-  @if (loading) {
+  @if (reportState.status === 'loading') {
     <app-loading-state message="Loading employee report..." />
-  } @else if (errorMessage) {
-    <app-error-state [message]="errorMessage" (retry)="retryReport()" />
-  } @else if (employee; as employee) {
+  } @else if (reportState.status === 'error') {
+    <app-error-state [message]="reportState.message" (retry)="retryReport()" />
+  } @else {
+    @let report = reportState;
+    @let employee = report.employee;
+
     <app-employee-report-overview
       [employee]="employee"
-      [latestPerformance]="latestPerformance"
-      [latestAttendance]="latestAttendance"
-      [scoreChange]="scoreChange"
+      [latestPerformance]="report.latestPerformance"
+      [latestAttendance]="report.latestAttendance"
+      [scoreChange]="report.scoreChange"
     />
 
     @if (employee.status === 'Inactive') {
@@ -28,8 +31,8 @@
       </p>
     }
 
-    @if (latestPerformance || latestAttendance) {
-      <app-employee-performance-chart [performances]="performances" />
+    @if (report.latestPerformance || report.latestAttendance) {
+      <app-employee-performance-chart [performances]="report.performances" />
     } @else {
       <app-empty-state
         title="No report data"
@@ -49,18 +52,18 @@
       </header>
 
       <div class="p-5">
-        @if (tasksLoading) {
+        @if (tasksState.status === 'loading') {
           <app-loading-state message="Loading tasks..." />
-        } @else if (tasksErrorMessage) {
-          <app-error-state [message]="tasksErrorMessage" (retry)="retryTasks()" />
-        } @else if (!tasks.length) {
+        } @else if (tasksState.status === 'error') {
+          <app-error-state [message]="tasksState.message" (retry)="retryTasks()" />
+        } @else if (!tasksState.tasks.length) {
           <p class="flex items-center gap-2 text-sm text-slate-600">
             <i class="pi pi-inbox text-slate-400" aria-hidden="true"></i>
             No task records are available for this employee.
           </p>
         } @else {
           <ul class="divide-y divide-app-border">
-            @for (task of tasks; track task.id) {
+            @for (task of tasksState.tasks; track task.id) {
               <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p class="font-medium text-slate-900">{{ task.title }}</p>

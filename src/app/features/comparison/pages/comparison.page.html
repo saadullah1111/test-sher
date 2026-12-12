@@ -45,12 +45,12 @@
       </div>
     </section>
 
-    @if (loadingComparison) {
+    @if (comparisonState.status === 'loading') {
       <app-loading-state message="Loading comparison..." />
-    } @else if (comparisonError) {
-      <app-error-state [message]="comparisonError" (retry)="retryComparison()" />
-    } @else if (firstComparison && secondComparison) {
-      <app-employee-comparison-results [first]="firstComparison" [second]="secondComparison" />
+    } @else if (comparisonState.status === 'error') {
+      <app-error-state [message]="comparisonState.message" (retry)="retryComparison()" />
+    } @else if (comparisonState.status === 'ready') {
+      <app-employee-comparison-results [first]="comparisonState.first" [second]="comparisonState.second" />
     } @else {
       <app-empty-state
         title="Choose two employees"
